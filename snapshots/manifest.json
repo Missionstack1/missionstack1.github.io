@@ -4,6 +4,23 @@
   "schedule": "Mondays 05:40 America/Chicago",
   "issues": [
     {
+      "issue": 5,
+      "date": "2026-12-07",
+      "title": "An AI company found a weakness in \"quantum-proof\" encryption math. The math is fine for now. The panic was not.",
+      "summary": "An AI lab found a crack in the math behind next-generation encryption, Bitcoin fell to $40,833, Nvidia's CEO admitted to the Senate that its chips are being smuggled and the company missed its filing deadline, and the Federal Reserve is expected to raise rates on Wednesday.",
+      "topics": [
+        "AI & chips",
+        "Space",
+        "Cyber",
+        "Drones",
+        "Geopolitics",
+        "Markets & crypto",
+        "Consumer & gaming",
+        "Hardware"
+      ],
+      "file": "2026-12-07.html"
+    },
+    {
       "issue": 3,
       "date": "2026-11-16",
       "title": "Nvidia's founder resigns; SpaceX catches a Starship; ULA loses a Vulcan and 40 Amazon satellites",
