@@ -1,0 +1,21 @@
+name: snapshot-check
+on:
+  push:
+    paths: ["snapshots/**"]
+  pull_request:
+    paths: ["snapshots/**"]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate snapshots manifest
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, "snapshots")
+          from publish import load_manifest, validate
+          errs = validate(load_manifest())
+          print("\n".join(errs) or "manifest OK")
+          sys.exit(1 if errs else 0)
+          PY
