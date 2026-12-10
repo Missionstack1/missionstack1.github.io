@@ -147,7 +147,8 @@ def main() -> int:
         return 0
 
     dest = HERE / entry["file"]
-    shutil.copyfile(a.html, dest)
+    if a.html.resolve() != dest.resolve():
+        shutil.copyfile(a.html, dest)
     MANIFEST.write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     errs = validate(man)
     if errs:
