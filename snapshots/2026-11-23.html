@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MissionStack Tech Snapshot</title>
+<meta name="description" content="Issue 04, Monday November 23, 2026: the AI selloff, Anthropic's IPO, Nvidia's beat-and-drop, six outages in six days, the Vulcan investigation, GTA 6, and the week's forecasts graded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0b0f14;
+  --card: #101820;
+  --border: #273744;
+  --accent: #00d1ff;
+  --accent-dim: rgba(0, 209, 255, 0.12);
+  --fg: #e6edf3;
+  --muted: #9fb0c0;
+  --warn: #ffb454;
+  --bad: #ff6b6b;
+  --good: #3ddc97;
+  --display: "Rajdhani", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0, 209, 255, 0.35); }
+a:hover, a:focus-visible { border-bottom-color: var(--accent); outline: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+header.masthead { display: grid; gap: 10px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.kicker span::before { content: "// "; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 7vw, 52px); line-height: 1.02; margin: 0; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.dek { color: var(--muted); margin: 0; max-width: 62ch; }
+.dek strong { color: var(--fg); font-weight: 500; }
+section.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px 22px 24px; display: grid; gap: 14px; min-width: 0; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.num { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; color: var(--accent); background: var(--accent-dim); padding: 3px 8px; border-radius: 4px; flex: none; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.1; margin: 0; letter-spacing: 0.04em; text-transform: uppercase; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.2; margin: 0 0 4px; letter-spacing: 0.02em; }
+p { margin: 0; max-width: 68ch; }
+p + p { margin-top: 10px; }
+.lede p { font-size: 17px; }
+.label { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.items { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.items li { display: grid; gap: 4px; padding-left: 14px; border-left: 2px solid var(--border); min-width: 0; }
+.items li.hot { border-left-color: var(--accent); }
+.items li.bad { border-left-color: var(--bad); }
+.items li.warn { border-left-color: var(--warn); }
+.items li.good { border-left-color: var(--good); }
+.src { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.src a { color: var(--accent); }
+.src::before { content: "src "; color: var(--border); }
+.numbers { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.numbers li { display: grid; grid-template-columns: minmax(92px, 130px) 1fr; gap: 4px 16px; align-items: start; padding: 12px 0; border-top: 1px solid var(--border); min-width: 0; }
+.numbers li:first-child { border-top: 0; padding-top: 0; }
+.big { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--fg); }
+.big.down { color: var(--bad); }
+.big.up { color: var(--good); }
+.big small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); margin-top: 6px; text-transform: uppercase; }
+.calls { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.calls li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; min-width: 0; }
+.conf { font-family: var(--mono); font-size: 13px; color: var(--accent); background: var(--accent-dim); border-radius: 4px; padding: 4px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.conf.pending { color: var(--warn); background: rgba(255, 180, 84, 0.12); }
+.conf.hit { color: var(--good); background: rgba(61, 220, 151, 0.12); }
+.conf.miss { color: var(--bad); background: rgba(255, 107, 107, 0.12); }
+.grade { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.mission { border-color: var(--accent); background: linear-gradient(180deg, rgba(0, 209, 255, 0.08), var(--card) 60%); }
+.cta { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 10px 18px; border-radius: 6px; border: 0; justify-self: start; }
+.cta:hover { background: #4fe0ff; }
+.sources ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.sources li { min-width: 0; overflow-wrap: anywhere; }
+footer.colophon { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; display: grid; gap: 6px; }
+footer .mono { font-family: var(--mono); font-size: 12px; }
+@media (max-width: 480px) {
+  section.card { padding: 18px 16px 20px; }
+  .numbers li { grid-template-columns: 1fr; }
+  .calls li { grid-template-columns: 1fr; }
+  .conf { justify-self: start; }
+}
+@media (prefers-reduced-motion: no-preference) { a { transition: border-color 120ms ease; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div class="kicker"><span>MissionStack Academy</span><span>Issue 04</span><span>Monday, November 23, 2026</span></div>
+  <h1>MissionStack <em>Tech Snapshot</em></h1>
+  <p class="dek">The week in the whole stack, from game consoles to satellites. <strong>Window covered: November 16 to 22, 2026.</strong> Nvidia doubled its revenue and lost nearly a quarter of its value, Anthropic became the biggest IPO ever and then gave back most of its pop, six big systems failed in six days, and GTA 6 out-earned every movie in history on day one. Plain language, every acronym spelled out once, every item linked to the page we actually read.</p>
+</header>
+
+<section class="card lede" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">01</span><h2 id="s1">The Big One</h2></div>
+  <h3>The AI trade broke: Nasdaq fell 10 percent in a week, with Nvidia and Anthropic leading the way down</h3>
+  <p>On Tuesday, Nvidia reported revenue of $115.8 billion for the quarter ending October 25, up 103 percent from a year earlier, and guided to $130 billion next quarter. The stock fell anyway, 22.9 percent on the week to $125.53, including a 14 percent drop on Friday. It is now 47.5 percent below its October 6 record. On Thursday, Anthropic (the company behind the Claude models) priced the largest initial public offering (IPO) in history at $83 a share, raising $81.3 billion. The stock opened at $111.50, closed day one at $97.17, and fell another 8.5 percent Friday to $88.30.</p>
+  <p><strong>Why it matters.</strong> The S&amp;P 500 lost 8.6 percent, the Nasdaq Composite 10 percent and erased its gains for 2026, and the chip index (SOX) fell 17 percent. Micron lost 24 percent, AMD 21 percent. The volatility index (VIX) nearly doubled to 35.89. Investors sold even on strong numbers because the Federal Reserve's minutes showed nearly all officials expect a rate hike in December, and because Nvidia disclosed $102 billion in data-center lease and cloud commitments, which raised questions about who is really paying for the AI buildout.</p>
+  <p><strong>What to watch.</strong> Inflation data (PCE) on Wednesday, November 25; the jobs report December 4; the Fed meeting December 8–9; and Jensen Huang's closed-door interviews with three House committees on December 1.</p>
+  <p class="src"><a href="https://theglassdesk.substack.com/p/weekly-market-review-nov-20-2026">The Glass Desk weekly review, Nov 20</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm">Nvidia Q3 FY2027 results, SEC 8-K, Nov 17</a> · <a href="https://www.forbes.com/sites/fionariley/2026/11/19/anthropic-ipo-live-nasdaq-futures-jump-2-ahead-of-record-stock-debut/">Forbes on the Anthropic IPO, Nov 19</a> · <a href="https://www.tradingkey.com/analysis/stocks/stocks-weekly/262317153-wall-street-weekly-tradingkey">TradingKey weekly, Nov 23</a></p>
+</section>
+
+<section class="card" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">02</span><h2 id="s2">Advancements</h2></div>
+  <ul class="items">
+    <li class="good">
+      <h3>Anthropic raised $81.3 billion, the largest IPO ever</h3>
+      <p>980 million shares at $83, above the $70 to $78 range, valuing the company near $1.5 trillion and beating SpaceX's $75 billion June record. First-half 2026 revenue was $16.3 billion, up from $1.2 billion a year earlier, against an $80.7 billion net loss driven by compute contracts. Within nine minutes of the first Nasdaq trade, crypto exchanges were selling unofficial tokens tracking the stock; Anthropic endorses none of them.</p>
+      <p class="src"><a href="https://www.forbes.com/sites/fionariley/2026/11/19/anthropic-ipo-live-nasdaq-futures-jump-2-ahead-of-record-stock-debut/">Forbes, Nov 19</a> · <a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-22-november">The Sunday Crypto Desk, Nov 22</a></p>
+    </li>
+    <li class="good">
+      <h3>Nvidia's data-center business is now $107.6 billion a quarter</h3>
+      <p>Data-center revenue rose 110 percent year over year; gross margin was 74.8 percent; net income was $65.3 billion. The outlook assumes zero data-center compute sales to China. Interim chief executive officer (CEO) Colette Kress still holds the chief financial officer (CFO) job, and the filing says the search for a permanent CEO continues. CNBC, citing one person familiar, reported the board is not considering bringing Huang back.</p>
+      <p class="src"><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm">Nvidia 8-K, Nov 17</a> · <a href="https://finance.yahoo.com/technology/live/nvidia-live-updates-interim-ceo-kress-prepares-for-q3-earnings-with-huang-reportedly-planning-comeback-153114076.html">Yahoo Finance live blog, Nov 16–17</a></p>
+    </li>
+    <li class="good">
+      <h3>GTA 6 sold $3.79 billion on day one, the biggest entertainment launch ever</h3>
+      <p>Take-Two says Grand Theft Auto VI, released November 19 on PlayStation 5 and Xbox Series X|S, took in $3.79 billion through the end of launch day, with 32.5 million copies pre-sold. Streams Charts counted nearly 8 million concurrent livestream viewers. The game tied Ocarina of Time at 99 on Metacritic, the highest score ever recorded. Security teams were already warning about GTA 6 key scams that steal Google passwords and crypto wallets.</p>
+      <p class="src"><a href="https://www.forbes.com/sites/antoniopequenoiv/2026/11/20/gta-6-raked-in-38-billion-sales-on-first-day-the-largest-entertainment-launch-ever/">Forbes, Nov 20</a> · <a href="https://www.nintendolife.com/news">Nintendo Life, Nov 18–21</a> · <a href="https://www.helpnetsecurity.com/2026/11/22/week-in-review-java4shell-proves-tricky-to-exploit-malware-planted-via-optimizely-hits-178-orgs/">Help Net Security, Nov 22</a></p>
+    </li>
+    <li class="good">
+      <h3>At SC26, Nvidia showed a 50,000-core GPU and AMD took 40 percent of the TOP500</h3>
+      <p>At the SC26 supercomputing conference, Nvidia announced the Rubin HPC (high-performance computing) graphics processing unit (GPU) with more than 50,000 CUDA cores, due in 2028. AMD hardware now appears in over 40 percent of the TOP500 list of fastest supercomputers; its new Lux system for the Department of Energy debuted at No. 14. The list recorded its fewest new systems in 33 years because AI data centers are absorbing the hardware. China's LineShine stays No. 1.</p>
+      <p class="src"><a href="https://www.tomshardware.com/tech-industry/supercomputers/this-week-on-toms-hardware-premium-21-november-2026-amd-nvidia-and-more-show-off-the-future-of-high-performance-computing-at-sc26">Tom's Hardware, Nov 21</a></p>
+    </li>
+    <li class="good">
+      <h3>NATO launched STARLIFT, a shared booking system for military satellite launches</h3>
+      <p>Announced November 17 at NATO EDGE 26 in İzmir, STARLIFT pools demand from ten allies plus South Korea to reserve commercial launch slots at spaceports in Norway, the United Kingdom, Sweden and South Korea. It is not yet operational. The same day NATO opened a Global Data Marketplace for Space built on a U.S. Space Force platform, with 222 companies from 17 nations already onboarded. On the counter-drone side, the European Defence Fund started SPECTRE, a 24-month project to build a modular counter-UAS (unmanned aircraft system) architecture, with Belgian traffic-management firm Unifly matching detected drones against flight authorizations.</p>
+      <p class="src"><a href="https://www.sirotinintelligence.com/space-briefing-november-18-21-2026-vulcan-starshield-starlift/">Sirotin Intelligence space briefing, Nov 18–21</a> · <a href="https://dronexl.co/2026/11/20/unifly-eu-defence-project-spectre-counter-drone">DroneXL, Nov 20</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">03</span><h2 id="s3">Shortfalls</h2></div>
+  <ul class="items">
+    <li class="bad">
+      <h3>Six major outages in six days, none of them an attack</h3>
+      <p>Microsoft 365 was down nearly 24 hours (November 12–13) after a latent defect in a gateway fix shipped in July, 14 percent of capacity out for maintenance, and an automatic Teams failover combined to knock out more than 80 percent of North American servers; the final report (November 20) says no AI tooling made the change and nothing malicious was found. The FAA (Federal Aviation Administration) grounded flights nationwide for 4 hours 20 minutes on November 13 when a router installed during a copper-to-fiber upgrade flooded the air-traffic network; about 12,000 flights did not happen. Workday's disaster-recovery systems connected to production databases (18 hours). Then Chase, United Airlines and Apple each had a bad day. The lesson for learners: the biggest failures were ordinary configuration and failover mistakes, not hackers.</p>
+      <p class="src"><a href="https://guptadeepak.com/outage-week-november-2026/">Six Outages in Six Days, Nov 2026</a> · <a href="https://windowsforum.com/news/microsoft-365-november-2026-outage-gateway-defect-teams-failover-and-recovery.453521/">WindowsForum on the Microsoft 365 report</a></p>
+    </li>
+    <li class="bad">
+      <h3>The Vulcan failure traces to fuel starvation, and the Space Force is down to one rocket</h3>
+      <p>ULA (United Launch Alliance) said November 18 that the rocket's first stage lost thrust because of "inadequate fuel supply from the vehicle to the BE-4 engines," not an engine fault. The 40 Amazon Leo satellites were lost, the FAA is overseeing the investigation, and there is no return-to-flight date. The Space Force has already moved about six national-security launches to SpaceX, which is now the only certified provider and is flying near its maximum rate. Blue Origin's New Glenn has been grounded since a May pad explosion, with a January 2027 return planned.</p>
+      <p class="src"><a href="https://spaceflightnow.com/2026/11/18/vulcan-failure-investigation-focuses-on-inadequate-fuel-supply-to-booster-engines/">Spaceflight Now, Nov 18</a> · <a href="https://www.airandspaceforces.com/ula-launch-failure-trouble-space-force/">Air &amp; Space Forces Magazine, Nov 19</a></p>
+    </li>
+    <li class="bad">
+      <h3>A VMware zero-day exploited for two months, and malware on 178 websites via Optimizely</h3>
+      <p>CVE-2026-123890 (CVE means Common Vulnerabilities and Exposures, the public catalog of security bugs) is an authentication bypass in VMware vCenter rated 9.8 out of 10. Google Mandiant says a suspected China-linked group exploited it since early September, before Broadcom shipped a patch; version 7.0 still has none. Separately, an attacker abused a flaw in Optimizely's website-testing platform to inject card-skimming and crypto-address-swapping JavaScript into at least 178 organizations' sites, including BBC, CNN and Zoom, starting November 16. Also this week: Java4Shell (CVE-2026-114938) in OpenJDK's Base64 decoder, six critical F5 BIG-IP flaws, seven PHP remote-code flaws, and a Puppet Enterprise bug under active attack.</p>
+      <p class="src"><a href="https://blog.senthorus.ch/posts/weekly_reviews/23_11_2026">Senthorus week in review, Nov 16–22</a> · <a href="https://www.helpnetsecurity.com/2026/11/22/week-in-review-java4shell-proves-tricky-to-exploit-malware-planted-via-optimizely-hits-178-orgs/">Help Net Security, Nov 22</a></p>
+    </li>
+    <li class="warn">
+      <h3>Breaches: 22 million at La Poste's Maileva, 265,000 Transport for London riders, 2 million at a Japanese clinic chain</h3>
+      <p>Maileva, a French postal subsidiary, says names and postal addresses of about 22 million recipients were taken in a September intrusion reported November 16. Transport for London's Oyster photocard site exposed about 265,000 riders' names, birthdates and security questions. SBC Medical Group in Japan lost records on about 1.6 million patients. The European Commission has had internal systems offline for more than ten days after an attack that officials say used a publicly available AI tool. Pattern from last issue holds: the way in is usually a vendor or a web plug-in, not the front door.</p>
+      <p class="src"><a href="https://blog.senthorus.ch/posts/weekly_reviews/23_11_2026">Senthorus, Nov 16–22</a></p>
+    </li>
+    <li class="warn">
+      <h3>Memory prices are pushing PC builders backward to DDR4</h3>
+      <p>CPU-Z survey data shows systems with 64 GB of RAM (random-access memory) down 18 percent year over year, the first drop ever in high-capacity builds, while DDR4 (the older memory standard) grew to 54.5 percent of the installed base and DDR5 fell to 32.9 percent. Five-year-old Ryzen 5000 chips are gaining share because they run on cheaper DDR4 boards. AI data centers are buying the DRAM (dynamic random-access memory); gamers are paying for it.</p>
+      <p class="src"><a href="https://www.tomshardware.com/pc-components/ram/pcs-with-64gb-of-ram-plummet-18-percent-as-memory-prices-soar-cpu-z-install-base-data-shows-ddr4-making-a-surprise-comeback">Tom's Hardware, Nov 8</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">04</span><h2 id="s4">Geopolitics and Defense Tech</h2></div>
+  <ul class="items">
+    <li class="hot">
+      <h3>Commerce closed the cloud loophole: renting AI chips remotely now needs a license</h3>
+      <p>On November 16 the Commerce Department's Bureau of Industry and Security (BIS) issued an interim final rule requiring licenses to ship advanced AI chips or servers to any data center worldwide that may provide computing power to companies from China, Russia, Iran, North Korea or 19 other embargoed countries. It covers brokers and intermediaries, requires operators to vet customer ownership, and gives existing operators 90 days to get licensed. The threshold is 12 million TPP (total processing performance), roughly 750 H100-class chips. Malaysia, Singapore, Indonesia, Thailand and Brazil were named as higher diversion risks. The rule replaces the 2025 AI Diffusion Rule.</p>
+      <p class="src"><a href="https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/">TechCrunch, Nov 16</a></p>
+    </li>
+    <li class="hot">
+      <h3>Trump, Xi and Putin met in Shenzhen and issued a "peace declaration" with few commitments</h3>
+      <p>The first three-way summit of the nuclear powers happened November 19 on the sidelines of APEC (Asia-Pacific Economic Cooperation). The joint statement reaffirmed that "a nuclear war cannot be won and must never be fought," pledged dialogue on nuclear risk, criticized the International Criminal Court, and promised to increase refined-petroleum supply, which analysts read as a win for Russia's oil sector. Ukraine and Europe were not on the agenda; the Iran war went unmentioned. Nothing public changed on chip exports, and Nvidia's own guidance, issued two days earlier, assumes zero China data-center revenue. One analyst's verdict: "The days of leaders sitting around a table and deciding the fate of the world are over."</p>
+      <p class="src"><a href="https://www.rferl.org/a/trump-xi-putin-summit-four-key-takeaways/33902100.html">Radio Free Europe/Radio Liberty, Nov 20</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm">Nvidia 8-K, Nov 17</a></p>
+    </li>
+    <li class="hot">
+      <h3>Iran says it has now downed 58 U.S. MQ-9 Reapers over the Strait of Hormuz</h3>
+      <p>The Islamic Revolutionary Guard Corps (IRGC) claimed an MQ-9 shot down Saturday by a new air-defense system and an MQ-1 over Qeshm Island the same day; the U.S. military did not comment. A Washington Post count from August put U.S. losses at 45 MQ-9s, about a quarter of the fleet, worth more than $1.3 billion. Nine months into the war that began February 28, the strait that carries a fifth of the world's oil and gas remains badly disrupted, Iran struck Bahrain and Kuwait on November 18, and Foreign Minister Araghchi listed seven conditions for reopening Hormuz. Oil prices still fell 5 to 6 percent on the week as the stock selloff hit demand expectations.</p>
+      <p class="src"><a href="https://www.aljazeera.com/news/2026/11/21/irans-irgc-downs-us-drone-over-hormuz-as-efforts-to-end-war-remain-stalled">Al Jazeera, Nov 21</a> · <a href="https://theglassdesk.substack.com/p/weekly-market-review-nov-20-2026">The Glass Desk, Nov 20</a></p>
+    </li>
+    <li class="hot">
+      <h3>Senate appropriators gave the Space Force $54.7 billion and nearly doubled launch money</h3>
+      <p>The Senate bill released November 16 funds the Space Force at $54.693 billion against a $59.1 billion base request, but boosts National Security Space Launch to $7.08 billion (requested $4.12 billion), raising planned launches from 31 to 54. Golden Dome gets $9.4 billion. The $12 billion in reconciliation money the Pentagon counted on is absent. Separately, incoming House Intelligence chair Jim Himes wrote to Elon Musk on November 20 about a "potentially unilateral modification" of a Starshield contract in Ukraine, and nine senators asked the Pentagon inspector general to investigate. The stopgap funding bill expires December 11.</p>
+      <p class="src"><a href="https://www.sirotinintelligence.com/space-briefing-november-18-21-2026-vulcan-starshield-starlift/">Sirotin Intelligence, Nov 18–21</a></p>
+    </li>
+    <li class="hot">
+      <h3>Counter-drone field notes: a 75-kilometer sensor, shotgun tests at Fort Benning, and Part 108 still stuck</h3>
+      <p>CACI says its SkyValor system detects Group 1–3 drones up to 75 kilometers out, versus 1 to 5 kilometers for most systems, stretching operator decision time from about 10 seconds to 18–20 minutes; the claims are the company's own, from a sponsored article, and it is in full-rate production after tests with JIATF-401 (Joint Interagency Task Force 401) at Yuma. The Army tested four shotgun loads against drones at Fort Benning. The FAA's Part 108 rule for routine beyond-visual-line-of-sight (BVLOS) drone flights has now sat at the White House regulatory office since July 10; the congressional deadline is December 7 and nothing new has moved this month.</p>
+      <p class="src"><a href="https://breakingdefense.com/2026/11/this-counter-uas-system-senses-deep-inside-neighboring-borders-to-detect-and-defeat-drones">Breaking Defense (sponsored by CACI), Nov 20</a> · <a href="https://dronexl.co/2026/11/20/unifly-eu-defence-project-spectre-counter-drone">DroneXL headlines, Nov 19–22</a> · <a href="https://www.droneranker.com/faa-part-108-bvlos-rule-status/">DroneRanker Part 108 tracker</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">05</span><h2 id="s5">Markets and Crypto</h2></div>
+  <p class="label">Numbers that moved this week. Information only, not investment advice.</p>
+  <ul class="numbers">
+    <li>
+      <div class="big down">−10.02%<small>Nasdaq Composite, week</small></div>
+      <div><p>The Nasdaq closed at 22,617.73, now down 2.7 percent for the year. The S&amp;P 500 fell 8.61 percent to 6,910.39, 11.6 percent below its October 6 record. All eleven sectors fell; technology lost 12.5 percent, consumer staples only 2 percent. Friday alone: S&amp;P −3.7 percent, Nasdaq-100 −5.6 percent.</p><p class="src"><a href="https://theglassdesk.substack.com/p/weekly-market-review-nov-20-2026">The Glass Desk, Nov 20</a></p></div>
+    </li>
+    <li>
+      <div class="big down">−22.92%<small>Nvidia, week</small></div>
+      <div><p>Nvidia closed at $125.53 after beating estimates. The chip ETF SMH fell 17.8 percent; the leveraged SOXL fund lost 47 percent in five days, a reminder of what 3x leverage does on the way down. Micron −23.6 percent, AMD −20.5 percent, Arm −20.1 percent, Intel −14 percent. Nvidia's forward price-to-earnings ratio is now reportedly below PepsiCo's.</p><p class="src"><a href="https://theglassdesk.substack.com/p/weekly-market-review-nov-20-2026">The Glass Desk, Nov 20</a> · <a href="https://finance.yahoo.com/technology/live/nvidia-live-updates-interim-ceo-kress-prepares-for-q3-earnings-with-huang-reportedly-planning-comeback-153114076.html">Yahoo Finance</a></p></div>
+    </li>
+    <li>
+      <div class="big down">4.91%<small>10-year Treasury yield</small></div>
+      <div><p>Yields fell about 24 basis points from 5.15 percent as money fled stocks for bonds, even though the Fed minutes (released Wednesday) showed nearly all officials expect a quarter-point hike at the December 8–9 meeting and two floated a half point. Futures price an 82 to 90 percent chance of a hike. The 30-year mortgage averaged 7.28 percent. Gold fell 8.9 percent to about $3,539 and silver 16 percent, so this was not a flight to metals.</p><p class="src"><a href="https://theglassdesk.substack.com/p/weekly-market-review-nov-20-2026">The Glass Desk, Nov 20</a> · <a href="https://www.tradingkey.com/analysis/stocks/stocks-weekly/262317153-wall-street-weekly-tradingkey">TradingKey, Nov 23</a></p></div>
+    </li>
+    <li>
+      <div class="big down">$55,130<small>Bitcoin low, Nov 21</small></div>
+      <div><p>Bitcoin broke $60,000 Friday for the first time since July and hit $55,130 on Binance Saturday, about 19 percent below its 200-week average, before closing the weekend near $60,200. Ether fell to about $1,711. $2.67 billion in leveraged positions were liquidated in 24 hours. BlackRock's IBIT had its largest single-day outflow ever, $541 million on Thursday; U.S. Bitcoin ETFs (exchange-traded funds) lost $1.25 billion for the week. Strategy, the big corporate Bitcoin holder, fell about 30 percent and is now underwater on its $75,446 average cost.</p><p class="src"><a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-22-november">The Sunday Crypto Desk, Nov 22</a></p></div>
+    </li>
+    <li>
+      <div class="big">$1B<small>Weekly tokenized-stock volume on Base</small></div>
+      <div><p>Infrastructure, not price. Tokenized stocks on Coinbase's Base network passed $1 billion in weekly volume less than three months after launch, while Democratic senators warned the SEC's (Securities and Exchange Commission) tokenization exemption lacks adequate know-your-customer rules. The CFTC (Commodity Futures Trading Commission) designated TLD Markets as a contract market, the first blockchain-native futures exchange with a registered clearinghouse. Zelle plans to run ZelleUSD on Solana. The SEC charged eight entities with a $37 million fake-platform fraud, and a former Robinhood engineer pleaded guilty to trading on unreleased listing news. Dollar stablecoins have shrunk about $27 billion since April.</p><p class="src"><a href="https://thisweekincrypto.substack.com/p/crypto-weekly-112226">Crypto Weekly, Nov 22</a> · <a href="https://news.bitcoin.com/regulation-and-legal/this-week-in-crypto-law-november-22-2026/">This Week in Crypto Law, Nov 22</a></p></div>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">06</span><h2 id="s6">Forecast</h2></div>
+  <p class="label">Three new calls for the next 90 days (resolve by February 21, 2027). Each one can be checked and marked right or wrong.</p>
+  <ul class="calls">
+    <li>
+      <p>The Federal Reserve raises its policy rate by at least 25 basis points at the December 8–9, 2026 meeting.</p>
+      <span class="conf">80%</span>
+    </li>
+    <li>
+      <p>Bitcoin trades below $50,000 on a major exchange at any point on or before February 21, 2027. The realized price near $53,000 is the next floor people cite; a break of it is a coin flip, not a certainty.</p>
+      <span class="conf">40%</span>
+    </li>
+    <li>
+      <p>The FAA publishes the Part 108 BVLOS final rule in the Federal Register on or before December 31, 2026. The agency said it hopes to; the rule has been at the White House 136 days with no movement.</p>
+      <span class="conf">25%</span>
+    </li>
+  </ul>
+  <p class="label">Grading Issue 03 (published November 16)</p>
+  <ul class="calls grading">
+    <li>
+      <p>Anthropic prices its IPO and ANT begins trading on Nasdaq on or before November 25, 2026 (85%).</p>
+      <span class="conf hit">Right</span>
+      <p class="grade">Priced November 18 at $83, traded November 19. We did not call the direction, and the stock is already below its first-day close.</p>
+    </li>
+    <li>
+      <p>ULA launches another Vulcan (any payload) on or before February 14, 2027 (15%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">Trending our way: preliminary cause is fuel supply to the engines, FAA oversees the investigation, no date set.</p>
+    </li>
+    <li>
+      <p>Nvidia names a permanent CEO on or before February 14, 2027 (35%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">Kress remains interim CEO and CFO. The earnings release says only that the search continues. Huang's allies are lobbying for a return; CNBC's source says the board is not considering it.</p>
+    </li>
+  </ul>
+  <p class="label">Grading Issue 02 (published November 9)</p>
+  <ul class="calls grading">
+    <li>
+      <p>Anthropic prices its IPO and ANT trades on Nasdaq by December 31, 2026 (60%).</p>
+      <span class="conf hit">Right</span>
+      <p class="grade">Resolved yes November 19. We were right but underconfident; the filing was already public when we made the call.</p>
+    </li>
+  </ul>
+  <p class="label">Grading Issue 01 (published November 8)</p>
+  <ul class="calls grading">
+    <li>
+      <p>FAA Part 108 rule published in the Federal Register by February 7, 2027 (45%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">Still at the White House. Congressional deadline December 7.</p>
+    </li>
+    <li>
+      <p>A state other than Texas announces a new statewide pause or mandatory review on data-center permits after November 8, 2026, by February 7, 2027 (55%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">None this week. New governors take office in January.</p>
+    </li>
+  </ul>
+  <p class="label">Running tally across four issues: 4 right, 1 wrong, 4 pending.</p>
+</section>
+
+<section class="card mission" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">07</span><h2 id="s7">Your Mission</h2></div>
+  <h3>This week's path: Linux + Databases (systems that fail gracefully)</h3>
+  <p>Microsoft 365 went down because a failover moved traffic onto servers that were already short on capacity. The FAA's network fell over because one router did exactly what it was configured to do. Workday's backup systems wrote to its live databases. Nothing was hacked; the systems just were not designed to fail safely. If you learn this week how a Linux server handles load, what a failover actually does, and why a database separates production from recovery, you will understand the biggest outage week of the year better than the people who caused it.</p>
+  <a class="cta" href="https://missionstack.madethis.app/academy">Open the Academy</a>
+  <p class="src"><a href="https://guptadeepak.com/outage-week-november-2026/">Six Outages in Six Days</a> · <a href="https://windowsforum.com/news/microsoft-365-november-2026-outage-gateway-defect-teams-failover-and-recovery.453521/">Microsoft 365 final report summary, Nov 20</a></p>
+</section>
+
+<section class="card sources" aria-labelledby="s8">
+  <div class="sec-head"><span class="num">SRC</span><h2 id="s8">Sources</h2></div>
+  <p class="label">Every page opened for this issue, in the order the sections use them.</p>
+  <ol>
+    <li><a href="https://theglassdesk.substack.com/p/weekly-market-review-nov-20-2026">The Glass Desk: Weekly market review, Nov 20, 2026</a></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm">SEC EDGAR: Nvidia Q3 fiscal 2027 results, Form 8-K exhibit (Nov 17)</a></li>
+    <li><a href="https://www.forbes.com/sites/fionariley/2026/11/19/anthropic-ipo-live-nasdaq-futures-jump-2-ahead-of-record-stock-debut/">Forbes: Anthropic IPO live, record debut (Nov 19)</a></li>
+    <li><a href="https://www.tradingkey.com/analysis/stocks/stocks-weekly/262317153-wall-street-weekly-tradingkey">TradingKey: Wall Street weekly, Nasdaq plunges 10.02% (Nov 23)</a></li>
+    <li><a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-22-november">The Sunday Crypto Desk, 22 November 2026</a></li>
+    <li><a href="https://finance.yahoo.com/technology/live/nvidia-live-updates-interim-ceo-kress-prepares-for-q3-earnings-with-huang-reportedly-planning-comeback-153114076.html">Yahoo Finance: Nvidia earnings live blog (Nov 16–17)</a></li>
+    <li><a href="https://www.forbes.com/sites/antoniopequenoiv/2026/11/20/gta-6-raked-in-38-billion-sales-on-first-day-the-largest-entertainment-launch-ever/">Forbes: GTA 6 raked in $3.8 billion on first day (Nov 20)</a></li>
+    <li><a href="https://www.nintendolife.com/news">Nintendo Life: news front page, Nov 17–22 headlines</a></li>
+    <li><a href="https://www.helpnetsecurity.com/2026/11/22/week-in-review-java4shell-proves-tricky-to-exploit-malware-planted-via-optimizely-hits-178-orgs/">Help Net Security: Week in review, Java4Shell and Optimizely (Nov 22)</a></li>
+    <li><a href="https://www.tomshardware.com/tech-industry/supercomputers/this-week-on-toms-hardware-premium-21-november-2026-amd-nvidia-and-more-show-off-the-future-of-high-performance-computing-at-sc26">Tom's Hardware: This week, SC26 (Nov 21)</a></li>
+    <li><a href="https://www.sirotinintelligence.com/space-briefing-november-18-21-2026-vulcan-starshield-starlift/">Sirotin Intelligence: Space briefing Nov 18–21, Vulcan, Starshield, STARLIFT</a></li>
+    <li><a href="https://dronexl.co/2026/11/20/unifly-eu-defence-project-spectre-counter-drone">DroneXL: Unifly joins EU defence project SPECTRE (Nov 20)</a></li>
+    <li><a href="https://guptadeepak.com/outage-week-november-2026/">Deepak Gupta: Six outages in six days, what each organization said broke (Nov 2026)</a></li>
+    <li><a href="https://windowsforum.com/news/microsoft-365-november-2026-outage-gateway-defect-teams-failover-and-recovery.453521/">WindowsForum: Microsoft 365 November 2026 outage, gateway defect and recovery</a></li>
+    <li><a href="https://spaceflightnow.com/2026/11/18/vulcan-failure-investigation-focuses-on-inadequate-fuel-supply-to-booster-engines/">Spaceflight Now: Vulcan investigation focuses on inadequate fuel supply (Nov 18)</a></li>
+    <li><a href="https://www.airandspaceforces.com/ula-launch-failure-trouble-space-force/">Air &amp; Space Forces Magazine: ULA's latest failure spells trouble for Space Force (Nov 19)</a></li>
+    <li><a href="https://blog.senthorus.ch/posts/weekly_reviews/23_11_2026">Senthorus: Cybersecurity week in review, Nov 16–22</a></li>
+    <li><a href="https://www.tomshardware.com/pc-components/ram/pcs-with-64gb-of-ram-plummet-18-percent-as-memory-prices-soar-cpu-z-install-base-data-shows-ddr4-making-a-surprise-comeback">Tom's Hardware: 64GB PCs plummet 18% as memory prices soar (Nov 8)</a></li>
+    <li><a href="https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/">TechCrunch: US tightens AI chip export controls on remote access (Nov 16)</a></li>
+    <li><a href="https://www.rferl.org/a/trump-xi-putin-summit-four-key-takeaways/33902100.html">RFE/RL: Trump, Xi and Putin make history but no breakthroughs, four takeaways (Nov 20)</a></li>
+    <li><a href="https://www.aljazeera.com/news/2026/11/21/irans-irgc-downs-us-drone-over-hormuz-as-efforts-to-end-war-remain-stalled">Al Jazeera: Iran says it downed US drones over Hormuz (Nov 21)</a></li>
+    <li><a href="https://breakingdefense.com/2026/11/this-counter-uas-system-senses-deep-inside-neighboring-borders-to-detect-and-defeat-drones">Breaking Defense (sponsored): CACI SkyValor counter-UAS (Nov 20)</a></li>
+    <li><a href="https://www.droneranker.com/faa-part-108-bvlos-rule-status/">DroneRanker: FAA Part 108 BVLOS rule status tracker</a></li>
+    <li><a href="https://thisweekincrypto.substack.com/p/crypto-weekly-112226">Crypto Weekly, 11/22/26</a></li>
+    <li><a href="https://news.bitcoin.com/regulation-and-legal/this-week-in-crypto-law-november-22-2026/">Bitcoin.com: This week in crypto law (Nov 22)</a></li>
+  </ol>
+</section>
+
+<footer class="colophon">
+  <p>MissionStack Tech Snapshot is published by MissionStack Academy for learners 13 and up and for adults changing careers. Nothing here is investment, legal or safety advice. Figures are as reported by the linked sources on the dates shown.</p>
+  <p class="mono">missionstack.madethis.app · missionstack1@gmail.com · Issue 04 · 2026-11-23</p>
+</footer>
+</div>
+</body>
+</html>
