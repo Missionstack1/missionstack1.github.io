@@ -21,6 +21,23 @@
       "file": "2026-12-07.html"
     },
     {
+      "issue": 4,
+      "date": "2026-11-23",
+      "title": "The AI trade broke: Nasdaq fell 10 percent in a week, with Nvidia and Anthropic leading the way down",
+      "summary": "Window Nov 16–22, 2026. Nvidia doubled its revenue and lost nearly a quarter of its value, Anthropic became the biggest IPO ever and then gave back most of its pop, six big systems failed in six days, and GTA 6 out-earned every movie in history on day one.",
+      "topics": [
+        "AI & chips",
+        "Space",
+        "Cyber",
+        "Drones",
+        "Geopolitics",
+        "Markets & crypto",
+        "Consumer & gaming",
+        "Hardware"
+      ],
+      "file": "2026-11-23.html"
+    },
+    {
       "issue": 3,
       "date": "2026-11-16",
       "title": "Nvidia's founder resigns; SpaceX catches a Starship; ULA loses a Vulcan and 40 Amazon satellites",
@@ -49,6 +66,23 @@
         "Markets & crypto"
       ],
       "file": "2026-11-09.html"
+    },
+    {
+      "issue": 1,
+      "date": "2026-11-08",
+      "title": "Voters turned on data centers, and the chip market felt it two days later",
+      "summary": "Window Nov 1–8, 2026. Forty of 41 local data-center ballot measures went against the industry and the Nasdaq fell 5.5 percent two days later; Binance kept digging out of a $6 billion theft; Golden Dome's satellites cannot talk to each other; Shield AI paid $5.3 billion for a counter-drone radar maker; 600,000 Nvidia H200s sat in Hong Kong warehouses.",
+      "topics": [
+        "AI & chips",
+        "Space",
+        "Cyber",
+        "Drones",
+        "Geopolitics",
+        "Markets & crypto",
+        "Consumer & gaming",
+        "Hardware"
+      ],
+      "file": "2026-11-08.html"
     }
   ]
 }
