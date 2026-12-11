@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MissionStack Tech Snapshot</title>
+<meta name="description" content="Issue 01, published November 8, 2026 (dated Monday November 9): voters turned on data centers, the chip market fell two days later, Binance's $6 billion theft, Golden Dome's incompatible satellites, and the first three forecasts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0b0f14;
+  --card: #101820;
+  --border: #273744;
+  --accent: #00d1ff;
+  --accent-dim: rgba(0, 209, 255, 0.12);
+  --fg: #e6edf3;
+  --muted: #9fb0c0;
+  --warn: #ffb454;
+  --bad: #ff6b6b;
+  --good: #3ddc97;
+  --display: "Rajdhani", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0, 209, 255, 0.35); }
+a:hover, a:focus-visible { border-bottom-color: var(--accent); outline: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+header.masthead { display: grid; gap: 10px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.kicker span::before { content: "// "; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 7vw, 52px); line-height: 1.02; margin: 0; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.dek { color: var(--muted); margin: 0; max-width: 62ch; }
+.dek strong { color: var(--fg); font-weight: 500; }
+section.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px 22px 24px; display: grid; gap: 14px; min-width: 0; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.num { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; color: var(--accent); background: var(--accent-dim); padding: 3px 8px; border-radius: 4px; flex: none; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.1; margin: 0; letter-spacing: 0.04em; text-transform: uppercase; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.2; margin: 0 0 4px; letter-spacing: 0.02em; }
+p { margin: 0; max-width: 68ch; }
+p + p { margin-top: 10px; }
+.lede p { font-size: 17px; }
+.label { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.items { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.items li { display: grid; gap: 4px; padding-left: 14px; border-left: 2px solid var(--border); min-width: 0; }
+.items li.hot { border-left-color: var(--accent); }
+.items li.bad { border-left-color: var(--bad); }
+.items li.warn { border-left-color: var(--warn); }
+.items li.good { border-left-color: var(--good); }
+.src { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.src a { color: var(--accent); }
+.src::before { content: "src "; color: var(--border); }
+.numbers { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.numbers li { display: grid; grid-template-columns: minmax(92px, 130px) 1fr; gap: 4px 16px; align-items: start; padding: 12px 0; border-top: 1px solid var(--border); min-width: 0; }
+.numbers li:first-child { border-top: 0; padding-top: 0; }
+.big { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--fg); }
+.big.down { color: var(--bad); }
+.big.up { color: var(--good); }
+.big small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); margin-top: 6px; text-transform: uppercase; }
+.calls { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.calls li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; min-width: 0; }
+.conf { font-family: var(--mono); font-size: 13px; color: var(--accent); background: var(--accent-dim); border-radius: 4px; padding: 4px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.grade { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.mission { border-color: var(--accent); background: linear-gradient(180deg, rgba(0, 209, 255, 0.08), var(--card) 60%); }
+.cta { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 10px 18px; border-radius: 6px; border: 0; justify-self: start; }
+.cta:hover { background: #4fe0ff; }
+.sources ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.sources li { min-width: 0; overflow-wrap: anywhere; }
+footer.colophon { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; display: grid; gap: 6px; }
+footer .mono { font-family: var(--mono); font-size: 12px; }
+@media (max-width: 480px) {
+  section.card { padding: 18px 16px 20px; }
+  .numbers li { grid-template-columns: 1fr; }
+  .calls li { grid-template-columns: 1fr; }
+  .conf { justify-self: start; }
+}
+@media (prefers-reduced-motion: no-preference) { a { transition: border-color 120ms ease; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div class="kicker"><span>MissionStack Academy</span><span>Issue 01</span><span>Monday, November 9, 2026</span></div>
+  <h1>MissionStack <em>Tech Snapshot</em></h1>
+  <p class="dek">The week in the whole stack, from game consoles to satellites. <strong>Window covered: November 1 to 8, 2026.</strong> Plain language, every acronym spelled out once, every item linked to the page we actually read.</p>
+</header>
+
+<section class="card lede" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">01</span><h2 id="s1">The Big One</h2></div>
+  <h3>Voters turned on data centers, and the chip market felt it two days later</h3>
+  <p>On Tuesday, November 3, voters in ten states decided 41 local ballot measures about data centers, the warehouse-sized buildings full of computers that run artificial intelligence (AI). Forty of the 41 went against the data centers; a town of 800 in North Dakota was the only exception. Two days later the Nasdaq stock index fell 5.5 percent, its worst day since April 2025, and the Philadelphia Semiconductor Index, which tracks chip companies, dropped more than 12 percent. Nvidia alone lost about $450 billion in value in one session.</p>
+  <p><strong>Why it matters.</strong> The AI buildout runs on electricity and permits, and both just became election issues. A Federal Reserve Bank of Dallas paper estimated data centers pushed wholesale power prices up 6.9 percent last year. OpenAI responded within 48 hours with a pledge to pay the full power and grid costs at campuses it owns and to stop using non-disclosure agreements with local officials.</p>
+  <p><strong>What to watch.</strong> Whether other AI companies match OpenAI's pledge, whether Texas's new pause on data-center permits spreads to other states, and how the Anthropic stock offering planned for mid-November is priced after the sell-off.</p>
+  <p class="src"><a href="https://www.aljazeera.com/economy/2026/11/7/how-the-us-midterm-elections-reflected-resistance-to-data-centres">Al Jazeera, Nov 7</a> · <a href="https://www.foxbusiness.com/markets/stocks-nov-5-2026">Fox Business, Nov 5</a> · <a href="https://www.androidheadlines.com/2026/11/openai-data-center-policy-community-compact.html">Android Headlines, Nov 5</a></p>
+</section>
+
+<section class="card" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">02</span><h2 id="s2">Advancements</h2></div>
+  <ul class="items">
+    <li class="good">
+      <h3>AMD's data-center business nearly doubled</h3>
+      <p>Third-quarter revenue was $13.4 billion, up 45 percent from a year ago, with the data-center segment up 97 percent to $8.55 billion as the new Instinct MI450 graphics processing units (GPUs) started shipping in rack-scale "Helios" systems. AMD expects about $17 billion next quarter.</p>
+      <p class="src"><a href="https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings/">AMD newsroom, Nov 3</a></p>
+    </li>
+    <li class="good">
+      <h3>Blue Origin showed a new upper stage and a bigger rocket engine</h3>
+      <p>The "GS3" third stage for New Glenn is built for direct trips to geostationary orbit (GEO, about 36,000 km up) and toward the Moon, carrying up to 14 metric tons to GEO. The new "Northstar" engine is rated at 715,000 pounds of thrust, more than the BE-4 engine the rocket uses today.</p>
+      <p class="src"><a href="https://spaceflightnow.com/2026/11/05/blue-origin-reveals-new-kick-stage-engines-for-its-new-glenn-rockets/">Spaceflight Now, Nov 5</a></p>
+    </li>
+    <li class="good">
+      <h3>Apple shipped its first touchscreen Macs</h3>
+      <p>Five products arrived on November 6: an OLED (organic light-emitting diode) iPad mini, an M6 iMac, a 14-inch M6 MacBook Pro, and 14- and 16-inch MacBook Pros with OLED touchscreens starting at $2,899. The touchscreen models ship in two to three weeks.</p>
+      <p class="src"><a href="https://www.macrumors.com/2026/11/05/apple-launching-five-new-products-tomorrow/">MacRumors, Nov 5</a></p>
+    </li>
+    <li class="good">
+      <h3>Wing will build delivery drones in Texas</h3>
+      <p>Alphabet's drone-delivery company committed up to $125 million over two years to a Fort Worth plant able to build tens of thousands of aircraft a year. Wing says it has made more than 1 million U.S. home deliveries in 2026 and is planning around the pending Part 108 rule for flying beyond visual line of sight (BVLOS).</p>
+      <p class="src"><a href="https://dronelife.com/2026/11/06/wing-us-drone-manufacturing-investment">DroneLife, Nov 6</a></p>
+    </li>
+    <li class="good">
+      <h3>NASA opened astronaut applications and locked in the Artemis plan</h3>
+      <p>Applications for the 25th astronaut class close December 3. The agency's published plan has Artemis III as a 14-day Earth-orbit docking test in summer 2027 and Artemis IV as a two-astronaut landing at the lunar south pole in 2028, with Space Launch System (SLS) processing time cut in half.</p>
+      <p class="src"><a href="https://www.nasa.gov/missions/artemis/nasa-shares-plans-to-accelerate-artemis-return-to-moon/">NASA, posted Nov 4</a> · <a href="https://abcnews.com/Technology/wireStory/fly-moon-nasa-new-astronauts-grow-artemis-program-137943323">ABC News, Nov 7</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">03</span><h2 id="s3">Shortfalls</h2></div>
+  <ul class="items">
+    <li class="bad">
+      <h3>Binance is still digging out of the largest crypto theft on record</h3>
+      <p>Attackers moved more than $6 billion out of the exchange on October 29; investigators attribute it to North Korea. This week Binance said it had replaced about 95 percent of the stolen assets from its own funds, published a zero-knowledge proof of reserves (a cryptographic way to prove holdings without revealing every account), and began restoring withdrawals. U.S. bank regulators started asking banks about their exposure.</p>
+      <p class="src"><a href="https://www.theblock.co/news/business/2026-11-02-binance-zero-knowledge-proof-of-reserves-snapshot-hack-recovery-432321">The Block, Nov 2</a> · <a href="https://cointelegraph.com/news/fed-occ-check-us-banks-binance-hack-security-risks">Cointelegraph, Nov 5</a></p>
+    </li>
+    <li class="bad">
+      <h3>Golden Dome's satellites cannot talk to each other</h3>
+      <p>The laser communication terminals on SpaceX's $2.29 billion Space Data Network backbone are incompatible with the terminals on the Space Development Agency (SDA) and Space Systems Command (SSC) missile-tracking satellites, which are also incompatible with each other. The Space Force may need 12 to 13 "translator" satellites at $12 to $14 million each, and the full fix could approach $1 billion. SDA's first tracking launches have slipped about two years.</p>
+      <p class="src"><a href="https://breakingdefense.com/2026/11/key-space-force-satellites-cant-talk-to-each-other-likely-requiring-1b-solution-sources">Breaking Defense, Nov 6</a></p>
+    </li>
+    <li class="bad">
+      <h3>Two VPN vendors patched holes that attackers were already using</h3>
+      <p>Ivanti fixed two more Connect Secure flaws (CVE-2026-111357 and CVE-2026-118527) that were chained with an October bug to get full control of fully patched virtual private network (VPN) appliances; customers who patched in October must patch again. SonicWall fixed CVE-2026-19868, which let a user bypass single sign-on and multi-factor authentication (MFA) on its SSL VPN. Both landed on the Cybersecurity and Infrastructure Security Agency (CISA) Known Exploited Vulnerabilities (KEV) list.</p>
+      <p class="src"><a href="https://www.securityweek.com/ivanti-patches-two-more-zero-days-exploited-in-connect-secure-attack-chain/">SecurityWeek, Nov 2</a> · <a href="https://www.securityweek.com/sonicwall-patches-exploited-sonicos-bug-that-weakens-vpn-logins/">SecurityWeek, Nov 7</a></p>
+    </li>
+    <li class="warn">
+      <h3>Recalls: Bose speaker batteries and GM electric-vehicle brakes</h3>
+      <p>The Consumer Product Safety Commission (CPSC) recalled about 635,000 lithium-ion battery packs for Bose S1 Pro speakers after seven reports of melting or fire. Separately, GM recalled roughly 67,000 Cadillac and Chevrolet electric vehicles because an anti-lock braking system (ABS) software fault can briefly cut braking at low speed; 20 minor crashes are linked to it, and the fix is an over-the-air software update.</p>
+      <p class="src"><a href="https://www.cpsc.gov/Recalls/2027/Bose-Recalls-Lithium-Ion-Battery-Packs-for-S1-Pro-and-S1-Pro-Bluetooth-Speaker-Systems-Due-to-Risk-of-Injury-from-Fire-and-Overheating-Hazards">CPSC, Nov 5</a> · <a href="https://carbuzz.com/chevrolet-cadillac-recall-brakes-november-2026/">CarBuzz, Nov 6</a></p>
+    </li>
+    <li class="warn">
+      <h3>Steam game reviews are taking twice as long as promised</h3>
+      <p>Valve told developers its build reviews are running up to 12 business days against a stated three-to-five-day window, blaming repeated re-reviews. Indie studios reported waits up to 20 days. Valve published a pre-submission checklist and said more changes are coming.</p>
+      <p class="src"><a href="https://www.pcgamer.com/gaming-industry/valve-admits-its-running-behind-on-approving-steam-games-because-it-has-to-keep-re-reviewing-them-which-surely-has-nothing-to-do-with-ai/">PC Gamer, Nov 3</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">04</span><h2 id="s4">Geopolitics and Defense Tech</h2></div>
+  <ul class="items">
+    <li class="hot">
+      <h3>About 600,000 Nvidia H200 chips are sitting in Hong Kong warehouses</h3>
+      <p>Reuters reports the chips are waiting for Beijing's approval to enter mainland China. Only small batches of about 10,000 have been cleared for a few big internet firms, and China may cap approvals under 200,000 to push buyers toward domestic chips. Scarcity has tripled the price of an eight-card H200 server to roughly $900,000.</p>
+      <p class="src"><a href="https://finance.yahoo.com/technology/ai/articles/chinas-nvidia-h200-bottleneck-deepens-110005761.html">Yahoo Finance (Reuters), Nov 6</a></p>
+    </li>
+    <li class="hot">
+      <h3>Shield AI is paying $5.3 billion for a counter-drone radar company</h3>
+      <p>Echodyne makes solid-state radars that can track small quadcopters and more than 1,000 objects at once, feeding counter-unmanned-aircraft-system (C-UAS) weapons such as lasers and high-power microwaves. Echodyne won a $250 million Pentagon counter-drone contract in September. The same week Shield AI said it and the U.S. Navy are jointly investing $400 million in the X-BAT fighter drone, targeting about $25 million per aircraft.</p>
+      <p class="src"><a href="https://defensenews.com/industry/techwatch/2026/11/05/shield-ai-to-acquire-radar-maker-echodyne-to-bust-drones">Defense News, Nov 5</a> · <a href="https://breakingdefense.com/2026/11/shield-ai-cofounder-teases-snowball-of-x-bat-fighter-drone-announcements-in-europe/">Breaking Defense, Nov 4</a></p>
+    </li>
+    <li class="hot">
+      <h3>Russia launched almost 8,000 strike drones at the front in one week</h3>
+      <p>Ukraine's General Staff counted 7,947 Molniya and Lancet drones between October 29 and November 4, more than 1,100 a day, and says 91 percent were stopped. Analysts note the Molniya-2 now reaches beyond 230 km using Starlink terminals, and that the spread of digital video links could blind the analog detectors many Ukrainian units rely on.</p>
+      <p class="src"><a href="https://euromaidanpress.com/2026/11/06/russia-fired-nearly-8000-molniya-and-lancet-drones-at-ukraines-front-in-a-week-nine-in-10-were-stopped/">Euromaidan Press, Nov 6</a></p>
+    </li>
+    <li class="hot">
+      <h3>Rheinmetall cut its 2026 outlook again and its stock fell 17 percent</h3>
+      <p>Germany's largest arms maker now expects about €13.2 billion in revenue, down from up to €14.2 billion, because a German order for Boxer armored vehicles is unlikely to be placed this year and artillery-shell acceptance is delayed into 2027. Sales still grew 32 percent in the quarter. It is a reminder that defense demand is real but procurement paperwork sets the pace.</p>
+      <p class="src"><a href="https://www.euronews.com/2026/11/05/rheinmetall-shares-plunge-more-than-17-after-profit-warning-over-order-delays">Euronews, Nov 5</a></p>
+    </li>
+    <li class="hot">
+      <h3>China's pause on rare-earth export controls runs out November 10</h3>
+      <p>Beijing suspended its October 2025 controls on rare-earth minerals and processing technology until November 10, 2026. The broader U.S.–China trade truce now runs to January 10, 2027, and the U.S. Treasury says it covers rare earths, but as of November 5 China had not published a formal extension. Rare earths go into the magnets in drone motors, electric vehicles and guided weapons.</p>
+      <p class="src"><a href="https://www.fool.com/investing/2026/11/05/china-rare-earth-export-pause-usar-mp-materials/">The Motley Fool, Nov 5</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">05</span><h2 id="s5">Markets and Crypto</h2></div>
+  <p class="label">Numbers that moved this week. Information only, not investment advice.</p>
+  <ul class="numbers">
+    <li>
+      <div class="big down">−5.52%<small>Nasdaq, Nov 5</small></div>
+      <div><p>Worst single day since April 2025, with the Philadelphia Semiconductor Index down more than 12 percent and Nvidia down about 9 percent. Traders tied it to the midterm results and the prospect of slower, costlier data-center construction. Nvidia recovered 6.8 percent the next day.</p><p class="src"><a href="https://www.foxbusiness.com/markets/stocks-nov-5-2026">Fox Business, Nov 5</a> · <a href="https://www.gurufocus.com/news/9181363/nvidia-stocks-rebound-678-as-lawmakers-call-jensen-huang-to-closeddoor-briefing">GuruFocus, Nov 6</a></p></div>
+    </li>
+    <li>
+      <div class="big down">−5.6%<small>Bitcoin, Nov 5</small></div>
+      <div><p>Bitcoin fell with tech stocks, touching $74,762, its lowest since August 21, before ending the week near $75,800. Ether fell 7.8 percent the same day. U.S. spot crypto exchange-traded funds (ETFs) saw more than $540 million of outflows on Thursday and over $1.1 billion for the week.</p><p class="src"><a href="https://theblock.co/news/markets/2026-11-06-crypto-etfs-see-over-half-a-billion-dollars-in-outflows-amid-post-midterm-market-slide-435873">The Block, Nov 6</a> · <a href="https://secureshift.io/blog/crypto-market-today-november-7-2026-weekly-recap">SecureShift, Nov 7</a></p></div>
+    </li>
+    <li>
+      <div class="big down">−$6.66B<small>Stablecoin supply, week</small></div>
+      <div><p>Total stablecoin supply fell to $292.31 billion, the sharpest weekly drop of 2026 and the tenth straight daily decline since the Binance hack. Tether (USDT) and USD Coin (USDC) made up two-thirds of the redemptions, but both held their $1 peg, so this is money leaving crypto rather than a coin breaking.</p><p class="src"><a href="https://blockchainreporter.net/stablecoin-supply-sharpest-week-2026/">BlockchainReporter, Nov 8</a></p></div>
+    </li>
+    <li>
+      <div class="big up">+369%<small>Q3 DRAM revenue, YoY</small></div>
+      <div><p>Counterpoint Research puts third-quarter revenue for dynamic random-access memory (DRAM, the working memory in every computer) near $200 billion, up 369 percent from a year earlier, while the number of bits shipped grew only about 4 percent. Prices, not volume, are doing the work. SK Hynix says its DRAM and high-bandwidth memory (HBM) are sold out through 2029. Memory stocks fell as much as 26 percent in the sell-off anyway.</p><p class="src"><a href="https://fourweekmba.com/ai-memory-stocks-fell-up-to-26-while-dram-prices-kept-rising/">FourWeekMBA, Nov 7</a> · <a href="https://www.fool.com/investing/2026/11/06/sk-hynix-just-announced-huge-news-for-micron-share/">The Motley Fool, Nov 6</a></p></div>
+    </li>
+    <li>
+      <div class="big">26.35M<small>Switch 2 lifetime units</small></div>
+      <div><p>Nintendo's half-year results show Switch 2 hardware down about 33 percent year over year in the July–September quarter (2.67 million units), while software rose 19 percent. Nintendo's president said the company is not considering another price increase despite the memory shortage, having already raised the console to $499.99 in May.</p><p class="src"><a href="https://nintendoeverything.com/nintendo-financial-results-november-2026-switch-2-at-26-35-million-switch-at-157-20-million-more/">Nintendo Everything, Nov 5</a> · <a href="https://www.nme.com/news/gaming-news/nintendo-switch-2-price-rises-memory-shortage-rrp-sale-3975265">NME, Nov 6</a></p></div>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">06</span><h2 id="s6">Forecast</h2></div>
+  <p class="label">Three calls for the next 90 days (resolve by February 7, 2027). Each one can be checked and marked right or wrong.</p>
+  <ul class="calls">
+    <li>
+      <p>SpaceX launches Starship Flight 15, with Booster 22 and Ship 42, on or before November 30, 2026. (The current target is November 13; this program has slipped targets before.)</p>
+      <span class="conf">65%</span>
+    </li>
+    <li>
+      <p>The FAA's Part 108 rule for routine beyond-visual-line-of-sight drone flights is published in the Federal Register on or before February 7, 2027. (It has been under White House review since July 10, 2026.)</p>
+      <span class="conf">45%</span>
+    </li>
+    <li>
+      <p>At least one U.S. state other than Texas announces a statewide pause, moratorium or mandatory review on new data-center permits on or before February 7, 2027.</p>
+      <span class="conf">55%</span>
+    </li>
+    <li>
+      <p class="grade">Grading: this is Issue 01, so there are no earlier forecasts to grade. Starting with Issue 02, each resolved call will be marked here.</p>
+    </li>
+  </ul>
+  <p class="src"><a href="https://keeptrack.space/x-report/spacex-brief-2026-11-06">KeepTrack SpaceX brief, Nov 6</a> · <a href="https://www.flyusi.org/guides/get-108-ready">USI Part 108 guide, updated Nov 4</a></p>
+</section>
+
+<section class="card mission" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">07</span><h2 id="s7">Your Mission</h2></div>
+  <h3>This week's path: Defensive Cybersecurity</h3>
+  <p>Ivanti, SonicWall, WordPress, Synology and Chainalysis all had the same week: an edge device or login system that attackers were already inside before the patch shipped. Learning how VPN appliances, network-attached storage (NAS) and MFA actually work, and how to read a CISA KEV entry, is the most directly useful skill this news points at.</p>
+  <a class="cta" href="https://missionstack.madethis.app/academy">Open the Academy</a>
+  <p class="src"><a href="https://www.bleepingcomputer.com/news/security/cisa-flags-wordpress-rce-flaw-as-actively-exploited-in-attacks/">BleepingComputer, Nov 4</a> · <a href="https://thehackernews.com/2026/11/synology-nas-devices-targeted-in.html">The Hacker News, Nov 3</a> · <a href="https://bleepingcomputer.com/news/security/chainalysis-says-breach-exposed-credentials-for-all-customers">BleepingComputer, Nov 6</a></p>
+</section>
+
+<section class="card sources" aria-labelledby="s8">
+  <div class="sec-head"><span class="num">SRC</span><h2 id="s8">Sources</h2></div>
+  <p class="label">Every page opened for this issue, in the order the sections use them.</p>
+  <ol>
+    <li><a href="https://www.aljazeera.com/economy/2026/11/7/how-the-us-midterm-elections-reflected-resistance-to-data-centres">Al Jazeera: How the US midterm elections reflected resistance to data centres (Nov 7)</a></li>
+    <li><a href="https://www.foxbusiness.com/markets/stocks-nov-5-2026">Fox Business: Stocks, Nov 5, 2026</a></li>
+    <li><a href="https://www.stocktitan.net/articles/why-ai-stocks-are-down-today-nvidia-back-to-start-of-2026">StockTitan: Why AI stocks are down today (Nov 5)</a></li>
+    <li><a href="https://www.androidheadlines.com/2026/11/openai-data-center-policy-community-compact.html">Android Headlines: OpenAI data center policy and community compact (Nov 5)</a></li>
+    <li><a href="https://247wallst.com/investing/2026/11/06/openai-says-it-will-pay-for-its-data-centers-power-after-the-election-backlash/">24/7 Wall St: OpenAI says it will pay for its data centers' power (Nov 6)</a></li>
+    <li><a href="https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings/">AMD: Third quarter 2026 earnings (Nov 3)</a></li>
+    <li><a href="https://spaceflightnow.com/2026/11/05/blue-origin-reveals-new-kick-stage-engines-for-its-new-glenn-rockets/">Spaceflight Now: Blue Origin reveals new kick stage, engines (Nov 5)</a></li>
+    <li><a href="https://www.macrumors.com/2026/11/05/apple-launching-five-new-products-tomorrow/">MacRumors: Apple launching five new products tomorrow (Nov 5)</a></li>
+    <li><a href="https://www.macrumors.com/2026/11/07/top-stories-apple-product-launches/">MacRumors: Top stories, Apple product launches (Nov 7)</a></li>
+    <li><a href="https://apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results">Apple: Fourth quarter results (Nov 2)</a></li>
+    <li><a href="https://dronelife.com/2026/11/06/wing-us-drone-manufacturing-investment">DroneLife: Wing US drone manufacturing investment (Nov 6)</a></li>
+    <li><a href="https://www.nasa.gov/missions/artemis/nasa-shares-plans-to-accelerate-artemis-return-to-moon/">NASA: Plans to accelerate Artemis return to the Moon (posted Nov 4)</a></li>
+    <li><a href="https://abcnews.com/Technology/wireStory/fly-moon-nasa-new-astronauts-grow-artemis-program-137943323">ABC News/AP: NASA seeks new astronauts (Nov 7)</a></li>
+    <li><a href="https://www.theblock.co/news/business/2026-11-02-binance-zero-knowledge-proof-of-reserves-snapshot-hack-recovery-432321">The Block: Binance zero-knowledge proof of reserves after hack (Nov 2)</a></li>
+    <li><a href="https://cointelegraph.com/news/fed-occ-check-us-banks-binance-hack-security-risks">Cointelegraph: Fed, OCC check US banks after Binance hack (Nov 5)</a></li>
+    <li><a href="https://breakingdefense.com/2026/11/key-space-force-satellites-cant-talk-to-each-other-likely-requiring-1b-solution-sources">Breaking Defense: Key Space Force satellites can't talk to each other (Nov 6)</a></li>
+    <li><a href="https://breakingdefense.com/2026/11/dod-taps-viasat-to-field-operations-center-for-golden-dome-satellite-data-relay-network">Breaking Defense: Viasat to field Golden Dome relay operations center (Nov 6)</a></li>
+    <li><a href="https://www.securityweek.com/ivanti-patches-two-more-zero-days-exploited-in-connect-secure-attack-chain/">SecurityWeek: Ivanti patches two more zero-days (Nov 2)</a></li>
+    <li><a href="https://www.securityweek.com/sonicwall-patches-exploited-sonicos-bug-that-weakens-vpn-logins/">SecurityWeek: SonicWall patches exploited SonicOS bug (Nov 7)</a></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/cisa-flags-wordpress-rce-flaw-as-actively-exploited-in-attacks/">BleepingComputer: CISA flags WordPress RCE flaw as exploited (Nov 4)</a></li>
+    <li><a href="https://thehackernews.com/2026/11/hackers-exploit-patched-apple-flaw-to.html">The Hacker News: APT29 exploits patched Apple flaw (Nov 5)</a></li>
+    <li><a href="https://thehackernews.com/2026/11/synology-nas-devices-targeted-in.html">The Hacker News: Synology NAS devices targeted by C3RB3R ransomware (Nov 3)</a></li>
+    <li><a href="https://bleepingcomputer.com/news/security/chainalysis-says-breach-exposed-credentials-for-all-customers">BleepingComputer: Chainalysis breach exposed credentials (Nov 6)</a></li>
+    <li><a href="https://cybersecuritynews.com/digicert-confirms-data-breach">Cyber Security News: DigiCert confirms data breach (Nov 5)</a></li>
+    <li><a href="https://therecord.media/michigan-state-university-byod-gang-cyber-incident">The Record: Michigan State University and the BYOD gang (Nov 2)</a></li>
+    <li><a href="https://www.cpsc.gov/Recalls/2027/Bose-Recalls-Lithium-Ion-Battery-Packs-for-S1-Pro-and-S1-Pro-Bluetooth-Speaker-Systems-Due-to-Risk-of-Injury-from-Fire-and-Overheating-Hazards">CPSC: Bose recalls lithium-ion battery packs (Nov 5)</a></li>
+    <li><a href="https://carbuzz.com/chevrolet-cadillac-recall-brakes-november-2026/">CarBuzz: Chevrolet and Cadillac brake recall (Nov 6)</a></li>
+    <li><a href="https://en.sedaily.com/finance/2026/11/06/hyundais-us-arm-recalls-38000-vehicles-over-airbag-defect">Sedaily: Hyundai recalls 38,000 vehicles over airbag defect (Nov 6)</a></li>
+    <li><a href="https://www.pcgamer.com/gaming-industry/valve-admits-its-running-behind-on-approving-steam-games-because-it-has-to-keep-re-reviewing-them-which-surely-has-nothing-to-do-with-ai/">PC Gamer: Valve admits it is behind on approving Steam games (Nov 3)</a></li>
+    <li><a href="https://finance.yahoo.com/technology/ai/articles/chinas-nvidia-h200-bottleneck-deepens-110005761.html">Yahoo Finance/Reuters: China's Nvidia H200 bottleneck deepens (Nov 6)</a></li>
+    <li><a href="https://www.thenationalnews.com/future/technology/2026/11/06/jensen-huang-nvidia-china-ai-congress/">The National: Congress calls Jensen Huang to briefing (Nov 6)</a></li>
+    <li><a href="https://www.gurufocus.com/news/9181363/nvidia-stocks-rebound-678-as-lawmakers-call-jensen-huang-to-closeddoor-briefing">GuruFocus: Nvidia rebounds 6.78% (Nov 6)</a></li>
+    <li><a href="https://defensenews.com/industry/techwatch/2026/11/05/shield-ai-to-acquire-radar-maker-echodyne-to-bust-drones">Defense News: Shield AI to acquire Echodyne (Nov 5)</a></li>
+    <li><a href="https://breakingdefense.com/2026/11/shield-ai-cofounder-teases-snowball-of-x-bat-fighter-drone-announcements-in-europe/">Breaking Defense: Shield AI X-BAT announcements (Nov 4)</a></li>
+    <li><a href="https://euromaidanpress.com/2026/11/06/russia-fired-nearly-8000-molniya-and-lancet-drones-at-ukraines-front-in-a-week-nine-in-10-were-stopped/">Euromaidan Press: Russia fired nearly 8,000 drones in a week (Nov 6)</a></li>
+    <li><a href="https://www.yahoo.com/news/world/articles/ukraine-reach-mass-interceptor-production-082700118.html">Ukrainska Pravda via Yahoo: Ukraine interceptor mass production (Nov 3)</a></li>
+    <li><a href="https://www.taipeitimes.com/News/taiwan/archives/2026/11/01/2003866957">Taipei Times: Prosecutors raid Align Corp over Chinese chips (Nov 1)</a></li>
+    <li><a href="https://dronexl.co/2026/11/05/dji-matrice-5t-launch-folding-1k-thermal-no-fcc/">DroneXL: DJI Matrice 5T launch, no FCC certification (Nov 5)</a></li>
+    <li><a href="https://www.euronews.com/2026/11/05/rheinmetall-shares-plunge-more-than-17-after-profit-warning-over-order-delays">Euronews: Rheinmetall shares plunge after profit warning (Nov 5)</a></li>
+    <li><a href="https://www.stocktitan.net/articles/palantir-q3-2026-earnings-us-commercial-revenue-passes-government">StockTitan: Palantir Q3 2026 earnings (Nov 2)</a></li>
+    <li><a href="https://www.wypr.org/wypr-news/2026-11-02/anduril-shipyard-cleared-for-launch-by-baltimore-county-council">WYPR: Anduril shipyard cleared by Baltimore County Council (Nov 2)</a></li>
+    <li><a href="https://www.fool.com/investing/2026/11/05/china-rare-earth-export-pause-usar-mp-materials/">The Motley Fool: China rare-earth export pause (Nov 5)</a></li>
+    <li><a href="https://theblock.co/news/markets/2026-11-06-crypto-etfs-see-over-half-a-billion-dollars-in-outflows-amid-post-midterm-market-slide-435873">The Block: Crypto ETFs see over half a billion in outflows (Nov 6)</a></li>
+    <li><a href="https://secureshift.io/blog/crypto-market-today-november-7-2026-weekly-recap">SecureShift: Crypto market weekly recap (Nov 7)</a></li>
+    <li><a href="https://blockchainreporter.net/stablecoin-supply-sharpest-week-2026/">BlockchainReporter: Stablecoin supply sharpest weekly drop of 2026 (Nov 8)</a></li>
+    <li><a href="https://www.cftc.gov/PressRoom/PressReleases/9319-26">CFTC: Press release 9319-26, perpetual futures on individual equities (Nov 3)</a></li>
+    <li><a href="https://fourweekmba.com/ai-memory-stocks-fell-up-to-26-while-dram-prices-kept-rising/">FourWeekMBA: AI memory stocks fell while DRAM prices kept rising (Nov 7)</a></li>
+    <li><a href="https://www.fool.com/investing/2026/11/06/sk-hynix-just-announced-huge-news-for-micron-share/">The Motley Fool: SK Hynix news for Micron shareholders (Nov 6)</a></li>
+    <li><a href="https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation">TechCrunch: OpenAI reportedly raises $11B at $1.25T valuation (Nov 6)</a></li>
+    <li><a href="https://nintendoeverything.com/nintendo-financial-results-november-2026-switch-2-at-26-35-million-switch-at-157-20-million-more/">Nintendo Everything: Nintendo financial results, Switch 2 at 26.35 million (Nov 5)</a></li>
+    <li><a href="https://www.nme.com/news/gaming-news/nintendo-switch-2-price-rises-memory-shortage-rrp-sale-3975265">NME: Nintendo rules out Switch 2 price rise (Nov 6)</a></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/0000313838/000110465926122964/tm2628525d5_6k.htm">SEC: Sony Group Form 6-K, Q2 FY2026 results (Nov 5)</a></li>
+    <li><a href="https://keeptrack.space/x-report/spacex-brief-2026-11-06">KeepTrack: SpaceX brief (Nov 6)</a></li>
+    <li><a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-launches-classified-mission-space-force-ussf-432">Space.com: SpaceX launches USSF-432 (Nov 7)</a></li>
+    <li><a href="https://www.flyusi.org/guides/get-108-ready">USI: Get Part 108 ready (updated Nov 4)</a></li>
+  </ol>
+</section>
+
+<footer class="colophon">
+  <p>MissionStack Tech Snapshot is published by MissionStack Academy for learners 13 and up and for adults changing careers. Nothing here is investment, legal or safety advice. Figures are as reported by the linked sources on the dates shown.</p>
+  <p class="mono">missionstack.madethis.app · missionstack1@gmail.com · Issue 01 · published 2026-11-08</p>
+</footer>
+</div>
+</body>
+</html>
