@@ -4,6 +4,23 @@
   "schedule": "Mondays 05:40 America/Chicago",
   "issues": [
     {
+      "issue": 6,
+      "date": "2026-12-14",
+      "title": "Nvidia will rent its newest AI chips instead of selling them, because it can no longer promise where they end up",
+      "summary": "Nvidia told Congress it will rent its newest AI chips to smaller clouds instead of selling them, two days after prosecutors charged a Super Micro cofounder with helping smuggle its chips to China; the Federal Reserve raised rates to 4.25 percent; a Microsoft bug was exploited on 3,400 servers within hours of its patch; Azure went down for 11 hours; and GTA 6 took seven trophies at The Game Awards.",
+      "topics": [
+        "AI & chips",
+        "Space",
+        "Cyber",
+        "Drones",
+        "Geopolitics",
+        "Markets & crypto",
+        "Consumer & gaming",
+        "Hardware"
+      ],
+      "file": "2026-12-14.html"
+    },
+    {
       "issue": 5,
       "date": "2026-12-07",
       "title": "An AI company found a weakness in \"quantum-proof\" encryption math. The math is fine for now. The panic was not.",
