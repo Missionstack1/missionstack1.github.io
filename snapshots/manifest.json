@@ -4,6 +4,23 @@
   "schedule": "Mondays 05:40 America/Chicago",
   "issues": [
     {
+      "issue": 7,
+      "date": "2026-12-21",
+      "title": "Lutnick survived the Nvidia hearing without new chip curbs, promised a chip \"kill switch\" rule instead, and the market treated it as an all-clear",
+      "summary": "Commerce Secretary Lutnick sat through a hostile Senate hearing on Nvidia chips and announced no new limits, so chip stocks jumped 11 percent in a week; Micron posted a record $63.6 billion quarter and still fell; Starship Flight 16 scrubbed on a pad leak and tries again today; the NemesIIS web-server bug reached the State Department; Abbott told 14.5 million patients their data was stolen; and Europe and Japan raised interest rates while US bonds brushed 5 percent.",
+      "topics": [
+        "AI & chips",
+        "Space",
+        "Cyber",
+        "Drones",
+        "Geopolitics",
+        "Markets & crypto",
+        "Consumer & gaming",
+        "Hardware"
+      ],
+      "file": "2026-12-21.html"
+    },
+    {
       "issue": 6,
       "date": "2026-12-14",
       "title": "Nvidia will rent its newest AI chips instead of selling them, because it can no longer promise where they end up",
