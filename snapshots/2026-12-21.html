@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MissionStack Tech Snapshot</title>
+<meta name="claude:search" content="MissionStack Tech Snapshot, Issue 07, Monday December 21, 2026. A weekly tech news briefing page in plain language for teens and career changers: one big story, advancements, shortfalls, geopolitics and defense tech, markets and crypto numbers, graded forecasts, and a learning-path pick, with a linked sources list. Dark navy newsletter layout with cyan headings.">
+<meta name="description" content="Issue 07, Monday December 21, 2026: Commerce Secretary Lutnick's Senate hearing brought no new chip curbs and a promised chip kill-switch rule, chip stocks jumped 11 percent, Micron posted a record $63.6 billion quarter and still fell, Starship Flight 16 scrubbed on a pad leak, the NemesIIS bug reached the State Department, Abbott told 14.5 million patients their data was stolen, and prior forecasts are graded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0b0f14;
+  --card: #101820;
+  --border: #273744;
+  --accent: #00d1ff;
+  --accent-dim: rgba(0, 209, 255, 0.12);
+  --fg: #e6edf3;
+  --muted: #9fb0c0;
+  --warn: #ffb454;
+  --bad: #ff6b6b;
+  --good: #3ddc97;
+  --display: "Rajdhani", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0, 209, 255, 0.35); }
+a:hover, a:focus-visible { border-bottom-color: var(--accent); outline: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+header.masthead { display: grid; gap: 10px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.kicker span::before { content: "// "; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 7vw, 52px); line-height: 1.02; margin: 0; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.dek { color: var(--muted); margin: 0; max-width: 62ch; }
+.dek strong { color: var(--fg); font-weight: 500; }
+section.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px 22px 24px; display: grid; gap: 14px; min-width: 0; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.num { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; color: var(--accent); background: var(--accent-dim); padding: 3px 8px; border-radius: 4px; flex: none; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.1; margin: 0; letter-spacing: 0.04em; text-transform: uppercase; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.2; margin: 0 0 4px; letter-spacing: 0.02em; }
+p { margin: 0; max-width: 68ch; }
+p + p { margin-top: 10px; }
+.lede p { font-size: 17px; }
+.label { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.items { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.items li { display: grid; gap: 4px; padding-left: 14px; border-left: 2px solid var(--border); min-width: 0; }
+.items li.hot { border-left-color: var(--accent); }
+.items li.bad { border-left-color: var(--bad); }
+.items li.warn { border-left-color: var(--warn); }
+.items li.good { border-left-color: var(--good); }
+.src { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.src a { color: var(--accent); }
+.src::before { content: "src "; color: var(--border); }
+.numbers { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.numbers li { display: grid; grid-template-columns: minmax(92px, 130px) 1fr; gap: 4px 16px; align-items: start; padding: 12px 0; border-top: 1px solid var(--border); min-width: 0; }
+.numbers li:first-child { border-top: 0; padding-top: 0; }
+.big { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--fg); }
+.big.down { color: var(--bad); }
+.big.up { color: var(--good); }
+.big small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); margin-top: 6px; text-transform: uppercase; }
+.calls { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.calls li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; min-width: 0; }
+.conf { font-family: var(--mono); font-size: 13px; color: var(--accent); background: var(--accent-dim); border-radius: 4px; padding: 4px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.conf.pending { color: var(--warn); background: rgba(255, 180, 84, 0.12); }
+.conf.hit { color: var(--good); background: rgba(61, 220, 151, 0.12); }
+.conf.miss { color: var(--bad); background: rgba(255, 107, 107, 0.12); }
+.grade { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.mission { border-color: var(--accent); background: linear-gradient(180deg, rgba(0, 209, 255, 0.08), var(--card) 60%); }
+.cta { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 10px 18px; border-radius: 6px; border: 0; justify-self: start; }
+.cta:hover { background: #4fe0ff; }
+.sources ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.sources li { min-width: 0; overflow-wrap: anywhere; }
+footer.colophon { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; display: grid; gap: 6px; }
+footer .mono { font-family: var(--mono); font-size: 12px; }
+@media (max-width: 480px) {
+  section.card { padding: 18px 16px 20px; }
+  .numbers li { grid-template-columns: 1fr; }
+  .calls li { grid-template-columns: 1fr; }
+  .conf { justify-self: start; }
+}
+@media (prefers-reduced-motion: no-preference) { a { transition: border-color 120ms ease; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div class="kicker"><span>MissionStack Academy</span><span>Issue 07</span><span>Monday, December 21, 2026</span></div>
+  <h1>MissionStack <em>Tech Snapshot</em></h1>
+  <p class="dek">The week in the whole stack, from game consoles to satellites. <strong>Window covered: December 14 to December 20, 2026.</strong> Commerce Secretary Lutnick sat through a hostile Senate hearing on Nvidia chips and announced no new limits, so chip stocks jumped 11 percent in a week; Micron posted a record $63.6 billion quarter and still fell; Starship Flight 16 scrubbed on a pad leak and tries again today; the NemesIIS web-server bug reached the State Department; Abbott told 14.5 million patients their data was stolen; and Europe and Japan raised interest rates while US bonds brushed 5 percent. Plain language, every acronym spelled out once, every item linked to the page we actually read.</p>
+</header>
+
+<section class="card lede" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">01</span><h2 id="s1">The Big One</h2></div>
+  <h3>Lutnick survived the Nvidia hearing without new chip curbs, promised a chip "kill switch" rule instead, and the market treated it as an all-clear</h3>
+  <p>On December 17, Commerce Secretary Howard Lutnick testified for the first time under oath about how Nvidia's AI (artificial intelligence) chips reached China through Singapore-based Megaspeed. He blamed the Treasury and the trade office for a two-month delay in blacklisting Megaspeed, blamed the prior administration's chip sales for "the core" of the problem, and said he expects former Megaspeed executive Alice Huang and her husband to be indicted "very, very soon." Senators pressed him on the 127,000 H200 chips Commerce approved for China this year; he said they were for nonmilitary use. The one new policy: Commerce is drafting a rule, due within a month, requiring AI chips to carry technology that can disable them if they are smuggled.</p>
+  <p><strong>Why it matters.</strong> Investors had feared new export curbs. None came, and Washington signaled it is open to selling less-advanced chips to China. Nvidia rose 11.75 percent that afternoon and 10.7 percent on the week; the Philadelphia Semiconductor Index gained 11.2 percent. A kill switch, if it happens, is a bigger change than any tariff: it makes every chip a tracked device, something Nvidia has reportedly resisted.</p>
+  <p><strong>What to watch.</strong> Whether Nvidia's general counsel, its board and the export-control chief testify by January 29 or get subpoenaed; the rule text; and the January 10 expiry of the US–China chip truce.</p>
+  <p class="src"><a href="https://pasqualepillitteri.it/en/news/43896/lutnick-senate-nvidia-megaspeed-hearing-en">Hearing summary, Dec 17</a> · <a href="https://campusxblogs.substack.com/p/top-ai-news-of-the-week-42-december">Top AI News #42</a> · <a href="https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026">The Glass Desk, Dec 18</a> · <a href="https://www.vlsi.kr/en/weekly-silicon-2026-12-20-en/">Weekly Silicon, Dec 20</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/lutnick-must-explain-under-oath-140542140.html">Yahoo Finance preview, Dec 14</a></p>
+</section>
+
+<section class="card" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">02</span><h2 id="s2">Advancements</h2></div>
+  <ul class="items">
+    <li class="good">
+      <h3>Google shipped a cyber-defense model it will not sell to the public, plus a cheaper coding model; Mistral released open weights</h3>
+      <p>Gemini Titanium (December 16) is built for seven security jobs, from bug hunting to malware analysis. Google says it found 140 previously unknown flaws in Chrome's code; outside researchers given early access reported more than 100 zero-days (bugs nobody had seen before) in 48 hours. Access is limited to vetted infrastructure operators, allied governments and authorized red teams through a tier Google calls Fairwind Beacon, which tells you how dangerous Google thinks it is in the wrong hands. Gemini Helium (December 18) is a coding-agent model priced at $1.50 per million input tokens. Mistral 5 Nano and Flash (December 17), built with Nvidia, are free-to-download "open weight" models; Flash costs $0.21 per million input tokens to run through Mistral.</p>
+      <p class="src"><a href="https://campusxblogs.substack.com/p/top-ai-news-of-the-week-42-december">Top AI News #42, Dec 12–19</a> · <a href="https://enoumen.substack.com/p/who-draws-the-line-skydive-titanium">Who Draws the Line, Dec 20</a> · <a href="https://www.helpnetsecurity.com/2026/12/20/week-in-review-deloitte-breach-exposes-staff-data-nemesiis-attacks-escalate-to-ransomware/">Help Net Security week in review</a></p>
+    </li>
+    <li class="good">
+      <h3>Micron's quarter: $63.6 billion in revenue, up 366 percent in a year, with next year's HBM already sold out</h3>
+      <p>Micron (December 17) reported record revenue of $63.61 billion for the quarter ending in November, an 87 percent gross margin, and guided to $68 billion next quarter. DRAM (dynamic random-access memory, the main memory in every PC and server) was $46.5 billion of it. Its 2027 supply of HBM (high-bandwidth memory, the stacked memory that sits next to AI chips) is reported sold out, customers have put down $41 billion in commitments, Apple committed $8.5 billion for phone memory from the Manassas, Virginia plant, and Micron announced $25 billion for a packaging plant in New York. The stock fell anyway; see section 03.</p>
+      <p class="src"><a href="https://www.vlsi.kr/en/weekly-silicon-2026-12-20-en/">Weekly Silicon, Dec 20</a> · <a href="https://optionsoracle.substack.com/p/micron-beats-everything-and-still">Options Oracle, Dec 18</a></p>
+    </li>
+    <li class="good">
+      <h3>Rocket Lab now owns a 66-satellite network: it closed the Iridium deal, flew its 102nd Electron, and started a $266 million Space Force contract</h3>
+      <p>Rocket Lab completed its purchase of Iridium on December 17, paying $27 in cash plus 0.4 of a Rocket Lab share for each Iridium share and keeping $1.78 billion of Iridium's loans. Iridium brings 66 cross-linked satellites in LEO (low Earth orbit), global L-band spectrum rights, 2.62 million subscribers and $871.7 million of 2025 revenue. Peter Beck: "We now design, build, launch, own, and operate constellations end to end." The same week, Electron flew its 102nd mission (the 23rd of 2026) on December 14, Viasat picked Rocket Lab to build 160 satellite buses, and on December 18 Rocket Lab launched the first mission under its record $266 million Space Force missile-defense test contract.</p>
+      <p class="src"><a href="https://rocketlabcorp.com/updates/rocket-lab-completes-iridium-acquisition-creating-an-end-to-end-space-company-that-builds-launches-and-operates-satellite-constellations/">Rocket Lab release, Dec 17</a> · <a href="https://breakingdefense.com/2026/12/rocket-lab-wraps-up-iridium-buy-solidifying-vertical-integration-push/">Breaking Defense, Dec 17</a> · <a href="https://rocketlabcorp.com/updates/">Rocket Lab updates</a></p>
+    </li>
+    <li class="good">
+      <h3>Seven launches, zero failures: the Space Force's airborne-target trackers, 23 more SpaceX payloads, Amazon Leo, and a Starship booster in Florida</h3>
+      <p>A Falcon 9 launched USSF-321 (also called TH-4) from Vandenberg at 0210 UTC on December 14, the fourth flight of the Space Force's SB-AMTI (space-based airborne moving target indicator) program, satellites that track aircraft and missiles from orbit; SpaceX holds a $4.16 billion contract to build the first batch. A second Falcon 9 lofted 23 payloads for the same portfolio on December 17, and a third launched Amazon Leo's LF-04 batch from Cape Canaveral on December 19. China flew three missions. Meanwhile Booster 24 became the first Starship booster at Florida's Pad 39A and completed a tanking test. Tracking totals: 17,030 active satellites and 15,017 pieces of debris.</p>
+      <p class="src"><a href="https://keeptrack.space/week-in-review/week-in-review-2026-12-20">KeepTrack week in review, Dec 20</a> · <a href="https://spaceflightnow.com/2026/12/14/live-coverage-spacex-to-launch-satellites-for-the-space-force-to-aid-tracking-airborne-targets/">Spaceflight Now on USSF-321</a></p>
+    </li>
+    <li class="good">
+      <h3>Crypto plumbing: the SEC cleared on-chain lending, banks can now apply to issue stablecoins, and Ethereum's post-quantum test network went live</h3>
+      <p>On December 16 the SEC (Securities and Exchange Commission) staff said that lending non-security crypto assets through permissionless pools is not a securities offering, the clearest green light DeFi (decentralized finance) has had. On December 14 the OCC (Office of the Comptroller of the Currency, the national bank regulator) began taking applications under the GENIUS Act, the stablecoin law; the FDIC's (Federal Deposit Insurance Corporation) rule takes effect January 18. On the quantum front, Ethereum developers put a test network with post-quantum signatures live on December 14, scheduled two account-migration proposals for the Hegotá upgrade, and set a December 29 spec-freeze target they admit they may miss; Bitcoin's Pieter Wuille revised his "Waystone" plan, with draft proposals due by the end of January.</p>
+      <p class="src"><a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-20-december">The Sunday Crypto Desk, Dec 20</a> · <a href="https://www.troutman.com/insights/digital-assets-blockchain-newsletter-december-17-2026/">Troutman Pepper Locke, Dec 17</a></p>
+    </li>
+  </ul>
+  <p class="label">Consumer and gaming, briefly</p>
+  <p>Xbox and Skydance announced the first Halo feature film and a Warcraft television series (December 18), the latter produced by the Fallout team of Jonathan Nolan, Lisa Joy and Athena Wickham; A Minecraft Movie Squared is dated July 23, 2027 and Paramount's Call of Duty film June 30, 2028. For the under-13 crowd and their parents: the FTC (Federal Trade Commission) proposed a record $1 billion penalty against Google (December 17) for turning Gemini on by default for children's accounts without asking parents, in violation of COPPA (the Children's Online Privacy Protection Act); Google will let schools pick a Search without AI features and keep Gemini off by default in schools. Sony's chief executive said there is no rush on a PlayStation 6 because the PS5 is doing well. Apple released iOS 27.3. Nintendo ran a Modern Warfare 4 free trial on Switch 2 (December 18–21), Back 4 Blood 2 is dated May 27, 2027, and Seagate says its 2027 hard-drive production is already sold out, so expect storage prices to follow memory prices up.</p>
+  <p class="src"><a href="https://news.xbox.com/en-us/2026/12/18/expanding-the-worlds-of-halo-and-warcraft-with-skydance/">Xbox Wire, Dec 18</a> · <a href="https://bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy">BleepingComputer on the FTC, Dec 17</a> · <a href="https://unboxholics.com/en/stories/141029-top-news-of-the-week-19-12-2026">Unboxholics weekly, Dec 19</a> · <a href="https://gamingroute.com/gaming-news-today-december-19-2026/">Gaming Route, Dec 19</a></p>
+</section>
+
+<section class="card" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">03</span><h2 id="s3">Shortfalls</h2></div>
+  <ul class="items">
+    <li class="warn">
+      <h3>Starship Flight 16 scrubbed on a pad leak 20 minutes before liftoff; the first double-catch attempt moves to today</h3>
+      <p>SpaceX called off Sunday's attempt during propellant loading, about 20 minutes before a 3:10 p.m. Central target, citing "a significant leak in our ground side propellant system." Elon Musk added that weather (45 percent favorable) and "some ships too close to flight path" made it "prudent to push the date." The retry is Monday, December 21, in a 75-minute window opening at 3 p.m. Central, with Tuesday as backup; after that the next try is January 4. The plan is unchanged: Booster 23 and Ship 43 fly 24 Starlink V3 satellites, the booster returns to the tower about 6.5 minutes after liftoff, and the ship comes back for its own catch about 22.5 hours later, which would be the first full recovery of an orbital rocket. Our forecast on this is graded in section 06.</p>
+      <p class="src"><a href="https://driveteslacanada.ca/news/starship-flight-16-scrub-monday-retry/">Drive Tesla, Dec 20</a> · <a href="https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/">Spaceflight Now live coverage</a> · <a href="https://marsprogress.com/starship/flight-16/">Mars Progress Flight 16 page</a></p>
+    </li>
+    <li class="bad">
+      <h3>NemesIIS, week two: a self-spreading worm, ransomware, a security vendor breached, and the State Department pulling systems offline</h3>
+      <p>The Microsoft web-server bug from last issue (CVE-2026-142748; CVE means Common Vulnerabilities and Exposures) is now being used to install ransomware, and a worm hunts for unpatched IIS (Internet Information Services) servers on its own. Trend Micro, a security company, had a partner portal breached through it and reset partner passwords. On December 17 the State Department took several systems offline over a possible breach; an official said no data appears to have been taken, and a spokesperson said the department "was extremely aggressive in patching." London firm Infrawatch counted more than 80 federal, state and local agencies targeted this month. Also: Deloitte told about 389,450 US staff that payroll records including Social Security and bank account numbers were accessed; the UK Atomic Energy Authority switched off some Microsoft services after an incident; and Europol's first coordinated action against the Akira ransomware gang took down more than 300 servers and domains.</p>
+      <p class="src"><a href="https://www.helpnetsecurity.com/2026/12/20/week-in-review-deloitte-breach-exposes-staff-data-nemesiis-attacks-escalate-to-ransomware/">Help Net Security, Dec 20</a> · <a href="https://abcnews.com/Politics/multiple-systems-offline-state-department-amid-cybersecurity-concerns/story?id=139020113">ABC News, Dec 17</a> · <a href="https://www.dbdigest.com/2026/12/data-breaches-digest-week-51-2026.html">Data Breaches Digest, week 51</a></p>
+    </li>
+    <li class="bad">
+      <h3>Abbott: 14.5 million cancer-test patients' records stolen by a phone call, plus a Class 1 recall of 1.8 million glucose monitors</h3>
+      <p>Abbott finished its investigation and filed state notices on December 11; the Texas filing lists 14,458,982 people, mostly patients of its Cancer Diagnostics unit (the former Exact Sciences). The ShinyHunters group got in around June 19 by vishing (voice phishing: calling employees and talking them into granting access), was detected July 8, and leaked the data in August. Taken: names, Social Security numbers, birth dates, diagnoses, treatment records, insurance claims, passports and driver's licenses. Separately, the FDA (Food and Drug Administration) issued a Class 1 recall, its most serious category, for the FreeStyle Libre 3 glucose monitor and app over extended signal loss and a Bluetooth reconnection flaw that could let an attacker impersonate a sensor and freeze or forge readings; Abbott calls it low risk and says 99 percent of users have the patched app. Also this week: OhioHealth (3 million) and Quest Diagnostics (2.45 million) breach notices.</p>
+      <p class="src"><a href="https://darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall">Dark Reading, Dec 17</a> · <a href="https://securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people">SecurityWeek, Dec 17</a> · <a href="https://www.dbdigest.com/2026/12/data-breaches-digest-week-51-2026.html">Data Breaches Digest, week 51</a></p>
+    </li>
+    <li class="bad">
+      <h3>Software that doctors, accountants and traders depend on went dark for days, and a radar outage paused flights at LAX</h3>
+      <p>AdvancedMD, the medical-records and billing system used by about 65,000 practitioners, took itself offline on December 17 over a "security concern" and was still down December 19. FreshBooks, the small-business invoicing and payroll service, did the same at 9:21 a.m. Eastern the same day. Schwab's thinkorswim desktop trading app was offline for two trading days from December 16 after security monitoring flagged activity to review. Microsoft 365 sign-ins failed across Europe for five hours on December 17 and Azure DNS broke Teams in West Europe on December 14. ChatGPT had two outages on December 18. That night a partial air-traffic radar outage serving Los Angeles International forced a ground stop from 9:11 to 10:29 p.m. Eastern. The pattern to notice: four of these were companies switching themselves off on purpose, because a suspected intrusion is now treated like a fire.</p>
+      <p class="src"><a href="https://applescoop.org/story/every-major-outage-december-2026-timeline-so-far">Applescoop outage timeline, December 2026</a></p>
+    </li>
+    <li class="warn">
+      <h3>Micron fell 6 percent on a record quarter, spot memory prices turned down, and the Pentagon is blocking the drone rule</h3>
+      <p>Micron's guidance of $68 billion was only 7 percent above the quarter it just reported, after 17 percent growth the quarter before, and the market had priced in more; the stock dropped 6.2 percent on December 18 to $806.37 and 11 percent at the low. The 16-gigabit DRAM spot price fell to $52.50 on December 16, down 12.5 percent from late November, and NAND (flash storage) contract prices fell for the first time since at least March, though SK hynix's chief executive says long-term contract prices are holding. In drones, the FAA's (Federal Aviation Administration) Part 108 rule for BVLOS flights (beyond visual line of sight) has now sat 157 days at the White House review office, and POLITICO reported December 14 that the Defense Department objected to it at a November meeting, with industry officials saying it could slip into 2027. Nscale, the data-center builder behind Anthropic's $44.6 billion West Virginia lease, denied a Financial Times report that its board is weighing a sale of the site ("We are not selling Monarch") but told the SEC it has no binding financing commitments.</p>
+      <p class="src"><a href="https://www.vlsi.kr/en/weekly-silicon-2026-12-20-en/">Weekly Silicon, Dec 20</a> · <a href="https://dronexl.co/2026/12/14/pentagon-objects-part-108-bvlos-rule/">DroneXL, Dec 14</a> · <a href="https://www.unmannedairspace.info/uncategorized/faa-misses-part-108-bvlos-deadline/">Unmanned Airspace, Dec 8</a> · <a href="https://www.techtarget.com/news/nscale-weighs-sale-of-flagship-west-virginia-data-center-report/886217/">TechTarget on Nscale, Dec 17</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">04</span><h2 id="s4">Geopolitics and Defense Tech</h2></div>
+  <ul class="items">
+    <li class="hot">
+      <h3>Inside the hearing: a blame fight between Commerce and Treasury, a demand for Nvidia's board, and a bill to close the affiliates loophole</h3>
+      <p>Lutnick said the first request to blacklist Megaspeed came September 9 and Treasury Secretary Bessent and trade representative Greer did not sign off until mid-November; he called Bessent's claim that Commerce "holds the pen" on export controls "just wrong." He argued Nvidia's own no-sell list, which included Megaspeed from June 2025, was as good as the government's entity list; Chairman Tim Scott disagreed, and Nvidia's general counsel has reportedly told the House the block came in October 2025. Senator Katie Britt noted about $2 billion of equipment reached Megaspeed through other suppliers; Senator Andy Kim called for Lutnick's resignation. Scott announced a bill to write the "affiliates rule" (which extends blacklists to companies a listed firm half-owns) into law and tighten know-your-customer checks, and Scott and Warren asked Nvidia's general counsel Tim Teter, export-control chief Jeffrey Kessler and Nvidia's board to appear by January 29, 2027 or face subpoenas.</p>
+      <p class="src"><a href="https://pasqualepillitteri.it/en/news/43896/lutnick-senate-nvidia-megaspeed-hearing-en">Hearing summary, Dec 17</a> · <a href="https://www.yahoo.com/news/politics/live/commerce-secretary-howard-lutnick-testifies-before-congress-about-nvidia-today--follow-live-updates-120000675.html">Yahoo News live blog preview</a></p>
+    </li>
+    <li class="hot">
+      <h3>New export controls on next-generation chipmaking took effect December 15, while Taiwan and Korea build in Texas</h3>
+      <p>The BIS (Bureau of Industry and Security, the Commerce office that runs export controls) put "backside power delivery" technology, a way of wiring power under a chip that the newest 2-nanometer processes use, under a worldwide license requirement (export codes 3D007 and 3E005), with a transition period to January 14, 2027. TSMC is limiting orders from Chinese customers for anything below 16 nanometers under Commerce rules, and trade representative Greer pressed Korean chipmakers on December 13 about their China factories. The same week, TSMC's plan for a $22.6 billion 2-nanometer campus in Texas was reported, and Samsung's Texas plan reportedly grew from $37 billion to $133 billion with three more Taylor fabs. Treasury's Bessent ruled out selling anything more advanced than the H200 to China. The US–China chip truce expires January 10.</p>
+      <p class="src"><a href="https://www.vlsi.kr/en/weekly-silicon-2026-12-20-en/">Weekly Silicon, Dec 20</a> · <a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-20-december">The Sunday Crypto Desk on the truce date</a></p>
+    </li>
+    <li class="hot">
+      <h3>Ukraine counted 9,500 Russian drones in a week and stopped 8,500; most long-range ones are now jet-powered</h3>
+      <p>Ukraine's General Staff reported that from December 13 to 19 Russia launched more than 2,200 deep-strike drones at the interior, of which 1,380 (over 60 percent) were jet-powered Shaheds; air defense intercepted more than 1,800 of the total (83 percent) and 1,097 of the jets (80 percent). Over the front lines Russia launched 7,277 Molniya strike drones and 6,691 were neutralized (92 percent). Both the launch count and the jet share rose from the 1,738 long-range drones we reported last week, and Ukraine is warning of shortages of the anti-aircraft and air-to-air missiles used against the faster jets. For the Academy's UAS track: the cheap propeller drone is being replaced by something that flies at 600 kilometers an hour, and the defense is shifting from guns to interceptor drones and electronic warfare.</p>
+      <p class="src"><a href="https://censor.net/en/news/4039690/over-past-week-air-defense-forces-have-shot-down-more-than-8-500-enemy-attack-drones">Censor.NET, Dec 21</a></p>
+    </li>
+    <li class="hot">
+      <h3>Contracts: $2.05 billion for Army space and missile defense, $5.38 billion for rapid prototyping at Redstone, $7.57 billion for military pharmacies</h3>
+      <p>The Army's Space and Missile Defense Command awarded the Design, Development, Demonstration and Integration II Domain 2 program on December 16, worth up to $2,052,430,943 through 2034, with five Huntsville firms competing for each order (first order $967 million, 18 bids). On December 15, Denali Defense Systems JV won a $5.38 billion contract for rapid-response hardware integration at Redstone Arsenal's Prototype Integration Facility through 2036, and AmerisourceBergen's pharmaceutical contract for military health was extended by $7.57 billion. Smaller: Gentex $145.8 million for helmets, Propper $184.6 million for vehicle-crew coveralls, FN Herstal $20.6 million more GAU-21 machine guns. In space defense, SpaceX's $4.16 billion satellite-building contract and $1.6 billion order for 18 Falcon 9 launches underpin the SB-AMTI flights above, and Rocket Lab will launch a Lockheed Martin missile-defense demonstration on a HASTE rocket in February 2027.</p>
+      <p class="src"><a href="https://gsmglobalnews.com/article/d20261217-mail-war1216.html">GSM Global News, Dec 16 contracts</a> · <a href="https://gsmglobalnews.com/article/d20261217-mail-war1215.html">GSM Global News, Dec 15 contracts</a> · <a href="https://spaceflightnow.com/2026/12/14/live-coverage-spacex-to-launch-satellites-for-the-space-force-to-aid-tracking-airborne-targets/">Spaceflight Now on SB-AMTI contracts</a> · <a href="https://breakingdefense.com/2026/12/rocket-lab-wraps-up-iridium-buy-solidifying-vertical-integration-push/">Breaking Defense</a></p>
+    </li>
+    <li class="hot">
+      <h3>AI labs are drawing their own red lines: Anthropic will refuse to help train rival models, and Google's cyber model goes only to allies</h3>
+      <p>Anthropic said that starting with its next Claude Opus model, Claude will refuse to help users pretrain large language models (ordinary machine learning and most kernel work stay allowed), and that it has capped the public AI-research capability of its models since Claude Fable 5.2. Google's Gemini Titanium is gated to critical-infrastructure operators, allied governments and authorized red teams. Microsoft moved its post-quantum migration deadline for critical products to the end of 2027. In the state-hacking column: ESET found an Iran-aligned group using a Rust-based UEFI wiper (malware that destroys the firmware a PC boots from) against an Israeli construction and device firm with military ties, and a US court sentenced a Russian cybercriminal who funded SCADA (industrial control system) attacks on oil and gas sites to 100 months in prison.</p>
+      <p class="src"><a href="https://enoumen.substack.com/p/who-draws-the-line-skydive-titanium">Who Draws the Line, Dec 20</a> · <a href="https://www.helpnetsecurity.com/2026/12/20/week-in-review-deloitte-breach-exposes-staff-data-nemesiis-attacks-escalate-to-ransomware/">Help Net Security, Dec 20</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">05</span><h2 id="s5">Markets and Crypto</h2></div>
+  <p class="label">Numbers that moved this week. Information only, not investment advice.</p>
+  <ul class="numbers">
+    <li>
+      <div class="big up">+11.2%<small>Philadelphia Semiconductor Index, week</small></div>
+      <div><p>Chips snapped back from last week's selloff. The SOX closed at 10,194.41; Nvidia rose 10.73 percent to $141.22 (11.75 percent on Thursday alone after the Lutnick hearing), AMD 22 percent, Broadcom 11.5 percent, Arm 24 percent, CoreWeave 36 percent and Nebius 26 percent. Oracle gained 24 percent after reporting cloud infrastructure revenue up 146 percent to $10 billion, though its backlog shrank from $664 billion to $638 billion. Nvidia is still 41 percent below its October 6 record.</p><p class="src"><a href="https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026">The Glass Desk, Dec 18</a> · <a href="https://www.vlsi.kr/en/weekly-silicon-2026-12-20-en/">Weekly Silicon</a></p></div>
+    </li>
+    <li>
+      <div class="big up">+3.3%<small>S&amp;P 500, week</small></div>
+      <div><p>The S&amp;P 500 fell under 7,000 on Monday and into an 11.8 percent correction on Tuesday after hot core producer prices (up 0.4 percent for a second month), then rallied three straight days to close at 7,301.33. The Nasdaq Composite gained 5.5 percent to 24,888; the Dow 1.2 percent. The VIX fear gauge fell 25 percent to 17.39 after touching 25.57 Tuesday. November retail sales were flat but 0.7 percent higher excluding gas and cars. Micron (−6.2 percent Friday), Lennar (−15.7 percent) and Nike and Accenture (about −7 percent each) were the week's losers.</p><p class="src"><a href="https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026">The Glass Desk, Dec 18</a></p></div>
+    </li>
+    <li>
+      <div class="big">4.98%<small>10-year Treasury yield, Dec 18</small></div>
+      <div><p>The US 10-year yield rose 10 basis points on the week to just under 5 percent, as central banks kept tightening: the ECB (European Central Bank) raised its deposit rate to 2.75 percent on Thursday, its third hike of 2026; the Bank of Japan raised its rate to about 1.5 percent on Friday, a 31-year high, on a 7–2 vote; the Bank of England surprised traders by holding at 4 percent. The dollar index rose to 106.44, WTI crude gained 5 percent to $81.03 after tanker attacks in the Middle East, and gold slipped 1.8 percent to $3,675. Next: PCE (Personal Consumption Expenditures) inflation and third-quarter GDP on Wednesday; markets close early Thursday and are shut Friday. The next Fed meeting is January 26–27.</p><p class="src"><a href="https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026">The Glass Desk, Dec 18</a> · <a href="https://optionsoracle.substack.com/p/micron-beats-everything-and-still">Options Oracle, Dec 18</a></p></div>
+    </li>
+    <li>
+      <div class="big down">−1.5%<small>Bitcoin, week to Friday close</small></div>
+      <div><p>Bitcoin closed Friday at $45,999 after a Wednesday low of $42,507 (above the December 5 low of $40,833), spiked to $47,478 Saturday as about $400 million of short bets were liquidated, and sat near $46,500 by Sunday. Ether rose 5.9 percent to $1,528. US spot Bitcoin ETFs (exchange-traded funds) had six straight days of outflows totaling $902 million before a $12.6 million inflow Friday. The Fear and Greed index climbed from last week's record low of 5 to 13, still "extreme fear." A $9.9 billion options expiry lands December 25. Our $60,000 forecast from Issue 05 needs a 30 percent rise from here.</p><p class="src"><a href="https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026">The Glass Desk, Dec 18</a> · <a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-20-december">The Sunday Crypto Desk, Dec 20</a> · <a href="https://coinxsight.com/blog/analysis/crypto-weekly-btc-46k-fear-13-20261221">CoinXsight weekly</a></p></div>
+    </li>
+    <li>
+      <div class="big down">−12.5%<small>16Gb DRAM spot price since late Nov</small></div>
+      <div><p>Hardware, not hype: the spot price of a 16-gigabit DDR5 memory chip fell to $52.50 on December 16 from $60 in late November, and its premium over the November contract price ($51) shrank from $11.50 in late October to $1.50. The 128-gigabit NAND contract price fell about 8 percent to $28.17. Reports say Chinese buyers including Alibaba, ByteDance and Tencent are asking Samsung and SK hynix to cut volumes on multi-year deals. Omdia still forecasts commodity DRAM prices up 322 percent for 2026 and another 30 percent in 2027 before a 12 percent fall in 2028; last week IDC said no relief before late 2028. If you are building a PC, the spot market is the first place a turn shows up.</p><p class="src"><a href="https://www.vlsi.kr/en/weekly-silicon-2026-12-20-en/">Weekly Silicon, Dec 20</a></p></div>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">06</span><h2 id="s6">Forecast</h2></div>
+  <p class="label">Three new calls for the next 90 days (resolve by March 21, 2027). Each one can be checked and marked right or wrong.</p>
+  <ul class="calls">
+    <li>
+      <p>The Commerce Department publishes a proposed or interim final rule requiring location-verification or remote-disable ("kill switch") technology on export-controlled AI chips, in the Federal Register or as a BIS release, on or before January 31, 2027. Lutnick said "within a month" under oath, but Nvidia has resisted and rule-writing usually slips.</p>
+      <span class="conf">45%</span>
+    </li>
+    <li>
+      <p>SpaceX catches a Starship upper stage (the ship, not the booster) at a launch tower on or before March 21, 2027. Flight 16's attempt is today; if it fails, SpaceX has typically needed two to three more flights to land a new maneuver.</p>
+      <span class="conf">45%</span>
+    </li>
+    <li>
+      <p>At least one of Nvidia's board members or its general counsel Tim Teter testifies at a public Senate Banking Committee hearing on or before January 29, 2027, the voluntary deadline Scott and Warren set before subpoenas.</p>
+      <span class="conf">55%</span>
+    </li>
+  </ul>
+  <p class="label">Grading Issue 06 (published December 14)</p>
+  <ul class="calls grading">
+    <li>
+      <p>Starship Flight 16 lifts off from Starbase on or before December 31, 2026 (65%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">Scrubbed December 20 on a ground-side propellant leak. Attempts remain on December 21 and 22; after that the next window is January 4, which would make this wrong. Leaning right.</p>
+    </li>
+    <li>
+      <p>The Justice Department unseals at least one more criminal indictment, against a new defendant, for diverting Nvidia chips to China on or before March 14, 2027 (65%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">Lutnick told senators he expects Alice Huang and her husband Kang Wei to be indicted "very, very soon"; the Attorney General said he has not authorized comment. Nothing unsealed yet.</p>
+    </li>
+    <li>
+      <p>Nscale publicly announces committed financing above $5 billion for the Monarch Compute Campus on or before February 28, 2027 (40%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">No commitments; Nscale's filing says it has none and it is now targeting the first quarter of 2027, while denying a report that it may sell the site. Leaning wrong.</p>
+    </li>
+  </ul>
+  <p class="label">Grading Issue 05 (published December 7)</p>
+  <ul class="calls grading">
+    <li>
+      <p>At least one BIP (Bitcoin Improvement Proposal) specifying a post-quantum signature scheme is assigned a number in the official BIPs repository on or before January 31, 2027 (55%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">We checked the repository's index on December 21: no entry for the SHRINCS draft submitted December 10. (BIP 360 and 361 cover quantum migration but predate the call and do not specify a signature scheme.)</p>
+    </li>
+    <li>
+      <p>Bitcoin trades above $60,000 on a major exchange at any point on or before March 7, 2027 (45%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">Week's range $42,507 to $47,478. Needs 30 percent from here.</p>
+    </li>
+  </ul>
+  <p class="label">Grading Issue 04 (published November 23)</p>
+  <ul class="calls grading">
+    <li>
+      <p>FAA publishes the Part 108 BVLOS final rule in the Federal Register on or before December 31, 2026 (25%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">Ten days left, the Pentagon has objected, and Transportation and Defense officials had not yet met as of December 14. Almost certainly wrong; we grade it at the deadline.</p>
+    </li>
+  </ul>
+  <p class="label">Grading Issue 03 (published November 16)</p>
+  <ul class="calls grading">
+    <li>
+      <p>ULA launches another Vulcan (any payload) on or before February 14, 2027 (15%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">The investigation into the November 15 failure points to inadequate fuel supply to the booster engines; no return-to-flight date. ULA is instead preparing an Atlas V for Starliner.</p>
+    </li>
+  </ul>
+  <p class="label">Grading Issue 01 (published November 8)</p>
+  <ul class="calls grading">
+    <li>
+      <p>FAA Part 108 rule published in the Federal Register by February 7, 2027 (45%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">See above. Industry officials now say 2027 is possible; leaning wrong.</p>
+    </li>
+    <li>
+      <p>A state other than Texas announces a new statewide pause or mandatory review on data-center permits by February 7, 2027 (55%).</p>
+      <span class="conf pending">Pending</span>
+      <p class="grade">Ballotpedia's December 3 tally lists six active state pauses (New York, Oregon, Ohio, Illinois, Massachusetts, Arizona), all announced before November 8, and Texas lifted its own on November 13. Nothing new this week.</p>
+    </li>
+  </ul>
+  <p class="label">Running tally across seven issues: 8 right, 1 wrong, 9 pending (including last week's three new calls).</p>
+</section>
+
+<section class="card mission" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">07</span><h2 id="s7">Your Mission</h2></div>
+  <h3>This week's path: Defensive Cybersecurity (social engineering and patch response)</h3>
+  <p>The biggest loss of the week, 14.5 million medical records, did not start with code. It started with a phone call that convinced an employee to let someone in. The second biggest, the NemesIIS worm reaching government servers and a security vendor, was a known bug with a known patch that outran the people applying it. And the Libre 3 recall is a Bluetooth handshake that trusted whoever reconnected. Those are the three skills the Defensive Cybersecurity path teaches first: how to recognize and run a vishing drill, how to triage a CVE and prove a patch took effect, and how to read an authentication flow and spot where it trusts too much. Lesson 1 is free. Do it this week while the State Department is still counting its servers.</p>
+  <a class="cta" href="https://missionstack.madethis.app/academy">Open the Academy</a>
+  <p class="src"><a href="https://darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall">Dark Reading on Abbott</a> · <a href="https://www.helpnetsecurity.com/2026/12/20/week-in-review-deloitte-breach-exposes-staff-data-nemesiis-attacks-escalate-to-ransomware/">Help Net Security on NemesIIS</a> · <a href="https://abcnews.com/Politics/multiple-systems-offline-state-department-amid-cybersecurity-concerns/story?id=139020113">ABC News on the State Department</a></p>
+</section>
+
+<section class="card sources" aria-labelledby="s8">
+  <div class="sec-head"><span class="num">SRC</span><h2 id="s8">Sources</h2></div>
+  <p class="label">Every page opened for this issue, in the order the sections use them.</p>
+  <ol>
+    <li><a href="https://pasqualepillitteri.it/en/news/43896/lutnick-senate-nvidia-megaspeed-hearing-en">Lutnick tells Senate he expects Alice Huang indicted over Nvidia chips (Dec 17 hearing summary)</a></li>
+    <li><a href="https://www.yahoo.com/news/politics/live/commerce-secretary-howard-lutnick-testifies-before-congress-about-nvidia-today--follow-live-updates-120000675.html">Yahoo News: Commerce Secretary Lutnick testifies before Congress about Nvidia, live updates (Dec 17)</a></li>
+    <li><a href="https://finance.yahoo.com/markets/stocks/articles/lutnick-must-explain-under-oath-140542140.html">Yahoo Finance: Lutnick must explain "under oath" why he greenlit billions in chips, Warren says (Dec 14)</a></li>
+    <li><a href="https://campusxblogs.substack.com/p/top-ai-news-of-the-week-42-december">CampusX: Top AI News of the Week #42 (Dec 12–19)</a></li>
+    <li><a href="https://enoumen.substack.com/p/who-draws-the-line-skydive-titanium">Who Draws the Line? Skydive, Titanium, Claude, Meta (Dec 20)</a></li>
+    <li><a href="https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026">The Glass Desk: Weekly market review, chips rip back, SPY under 200-day (Dec 18)</a></li>
+    <li><a href="https://www.vlsi.kr/en/weekly-silicon-2026-12-20-en/">Weekly Silicon: the week record earnings pushed Micron down 6.2% (Dec 20)</a></li>
+    <li><a href="https://optionsoracle.substack.com/p/micron-beats-everything-and-still">Options Oracle: Micron beats everything and still drops 6%, the 10-year eyes 5% (Dec 18)</a></li>
+    <li><a href="https://rocketlabcorp.com/updates/rocket-lab-completes-iridium-acquisition-creating-an-end-to-end-space-company-that-builds-launches-and-operates-satellite-constellations/">Rocket Lab: Rocket Lab completes Iridium acquisition (Dec 17)</a></li>
+    <li><a href="https://breakingdefense.com/2026/12/rocket-lab-wraps-up-iridium-buy-solidifying-vertical-integration-push/">Breaking Defense: Rocket Lab wraps up Iridium buy, solidifying vertical integration push</a></li>
+    <li><a href="https://rocketlabcorp.com/updates/">Rocket Lab news updates (Dec 14–18 items)</a></li>
+    <li><a href="https://keeptrack.space/week-in-review/week-in-review-2026-12-20">KeepTrack: Week in review, first Starship booster reaches Florida's Pad 39A (Dec 20)</a></li>
+    <li><a href="https://spaceflightnow.com/2026/12/14/live-coverage-spacex-to-launch-satellites-for-the-space-force-to-aid-tracking-airborne-targets/">Spaceflight Now: SpaceX launches satellites for the Space Force to aid tracking airborne targets (Dec 14)</a></li>
+    <li><a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-20-december">The Sunday Crypto Desk, 20 December 2026</a></li>
+    <li><a href="https://www.troutman.com/insights/digital-assets-blockchain-newsletter-december-17-2026/">Troutman Pepper Locke: Digital Assets and Blockchain Newsletter (Dec 17)</a></li>
+    <li><a href="https://news.xbox.com/en-us/2026/12/18/expanding-the-worlds-of-halo-and-warcraft-with-skydance/">Xbox Wire: Expanding the worlds of Halo and Warcraft with Skydance (Dec 18)</a></li>
+    <li><a href="https://bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy">BleepingComputer: FTC seeks $1 billion Google settlement over children's Gemini privacy (Dec 17)</a></li>
+    <li><a href="https://unboxholics.com/en/stories/141029-top-news-of-the-week-19-12-2026">Unboxholics: Weekly roundup, PS6, Avengers Doomsday and the latest tech news (Dec 19)</a></li>
+    <li><a href="https://gamingroute.com/gaming-news-today-december-19-2026/">Gaming Route: Gaming news on December 19, 2026</a></li>
+    <li><a href="https://driveteslacanada.ca/news/starship-flight-16-scrub-monday-retry/">Drive Tesla: SpaceX scrubs Starship Flight 16 after propellant leak, sets Monday retry (Dec 20)</a></li>
+    <li><a href="https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/">Spaceflight Now: Live coverage, SpaceX attempts full rocket recovery with Starship Flight 16 (Dec 20)</a></li>
+    <li><a href="https://marsprogress.com/starship/flight-16/">Mars Progress: Starship Flight 16 launch time, timeline and results</a></li>
+    <li><a href="https://www.helpnetsecurity.com/2026/12/20/week-in-review-deloitte-breach-exposes-staff-data-nemesiis-attacks-escalate-to-ransomware/">Help Net Security: Week in review, Deloitte breach exposes staff data, NemesIIS attacks escalate to ransomware (Dec 20)</a></li>
+    <li><a href="https://abcnews.com/Politics/multiple-systems-offline-state-department-amid-cybersecurity-concerns/story?id=139020113">ABC News: Multiple systems offline at State Department amid cybersecurity concerns (Dec 17)</a></li>
+    <li><a href="https://www.dbdigest.com/2026/12/data-breaches-digest-week-51-2026.html">Data Breaches Digest: Week 51, 2026</a></li>
+    <li><a href="https://darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall">Dark Reading: Abbott suffers 14M+ data breach and Class 1 device recall (Dec 17)</a></li>
+    <li><a href="https://securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people">SecurityWeek: Abbott data breach reportedly impacts 14.5 million people (Dec 17)</a></li>
+    <li><a href="https://applescoop.org/story/every-major-outage-december-2026-timeline-so-far">Applescoop: Every major outage of December 2026 so far, a dated timeline</a></li>
+    <li><a href="https://dronexl.co/2026/12/14/pentagon-objects-part-108-bvlos-rule/">DroneXL: Pentagon objects to Part 108 drone rule, which could slip to 2027 (Dec 14)</a></li>
+    <li><a href="https://www.unmannedairspace.info/uncategorized/faa-misses-part-108-bvlos-deadline/">Unmanned Airspace: FAA misses Part 108 BVLOS deadline (Dec 8)</a></li>
+    <li><a href="https://www.techtarget.com/news/nscale-weighs-sale-of-flagship-west-virginia-data-center-report/886217/">TechTarget: Nscale weighs sale of flagship West Virginia data center, report (Dec 17)</a></li>
+    <li><a href="https://censor.net/en/news/4039690/over-past-week-air-defense-forces-have-shot-down-more-than-8-500-enemy-attack-drones">Censor.NET: In one week, air defense forces shot down more than 8,500 Russian attack drones (Dec 21)</a></li>
+    <li><a href="https://gsmglobalnews.com/article/d20261217-mail-war1216.html">GSM Global News: War Department contracts for Dec 16, $2.05 billion space and missile defense program tops list</a></li>
+    <li><a href="https://gsmglobalnews.com/article/d20261217-mail-war1215.html">GSM Global News: War Department contracts for Dec 15, $7.57 billion pharmaceutical modification tops list</a></li>
+    <li><a href="https://coinxsight.com/blog/analysis/crypto-weekly-btc-46k-fear-13-20261221">CoinXsight: Crypto weekly, BTC holds $46.5K as fear hits 13 (Dec 21)</a></li>
+    <li><a href="https://raw.githubusercontent.com/bitcoin/bips/master/README.mediawiki">GitHub: bitcoin/bips README index (checked Dec 21 for a SHRINCS entry)</a></li>
+    <li><a href="https://spaceflightnow.com/mission-reports/vulcan/">Spaceflight Now: Vulcan mission reports (latest: Nov 18 failure investigation)</a></li>
+    <li><a href="https://news.ballotpedia.org/2026/12/03/five-states-have-active-moratoriums-on-data-center-permitting-or-tax-incentives/">Ballotpedia News: States with active moratoriums on data center permitting or tax incentives (Dec 3)</a></li>
+  </ol>
+</section>
+
+<footer class="colophon">
+  <p>MissionStack Tech Snapshot is published by MissionStack Academy for learners 13 and up and for adults changing careers. Nothing here is investment, legal or safety advice. Figures are as reported by the linked sources on the dates shown.</p>
+  <p class="mono">missionstack.madethis.app · missionstack1@gmail.com · Issue 07 · 2026-12-21</p>
+</footer>
+</div>
+</body>
+</html>
