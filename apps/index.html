@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App development — MissionStack</title>
+<meta name="description" content="Apps MissionStack is building: Lie2Me, an Android party game for adults that is taking its first 100 beta testers, and a free secure PDF signing app for Android in development.">
+<meta property="og:title" content="MissionStack app development">
+<meta property="og:description" content="New apps in testing and projects on the bench. Beta seats are free and limited.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://missionstack1.github.io/apps/">
+<meta property="og:image" content="https://missionstack1.github.io/og.png">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#0f141b; --panel:#111821; --line:#1f2a36;
+  --text:#e8f0f8; --muted:#94a3b8; --teal:#14b8a6; --teal2:#0d9488; --amber:#f59e0b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(20,184,166,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,184,166,.05) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.18) 2px 3px)}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:.5rem}
+.tag::before{content:"";width:8px;height:8px;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+header{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.14em;font-size:.8rem;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand img{width:40px;height:40px;filter:drop-shadow(0 0 10px rgba(0,216,251,.45))}.brand .wm{display:flex;flex-direction:column;line-height:1}.brand .wm b{font-size:1.05rem;font-weight:800;letter-spacing:.02em}.brand .wm small{font-size:.55rem;letter-spacing:.34em;color:var(--muted);font-weight:600;margin-top:4px}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--muted);font-size:.9rem}
+nav ul a:hover{color:var(--text);text-decoration:none}
+nav ul a[aria-current]{color:var(--text)}
+.btn{display:inline-block;padding:.75rem 1.2rem;border-radius:6px;font-weight:600;font-size:.92rem;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--teal);color:#06211e;box-shadow:0 0 0 0 rgba(20,184,166,.5)}
+.btn-primary:hover{box-shadow:0 0 24px rgba(20,184,166,.45)}
+.btn-ghost{border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--teal)}
+@media(max-width:720px){nav ul{display:none}}
+
+.hero{padding:72px 0 72px;position:relative}
+.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.05;margin:1rem 0 1.2rem;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero h1 .accent{color:var(--teal)}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:620px}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.hud{position:absolute;right:20px;top:96px;width:300px;border:1px solid var(--line);background:rgba(17,24,33,.7);padding:14px 16px;border-radius:8px;font-family:var(--mono);font-size:.7rem;color:var(--muted);display:none}
+@media(min-width:1040px){.hud{display:block}}
+.hud div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line)}
+.hud div:last-child{border:0}
+.hud b{color:var(--teal);font-weight:600}
+.hud .amb{color:var(--amber)}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}
+h2{font-size:clamp(1.6rem,3.5vw,2.4rem);margin:0;letter-spacing:-.01em;line-height:1.15}
+h2 span{color:var(--teal)}
+.sub{color:var(--muted);max-width:640px;margin:0}
+
+/* one app: what it is on the left, its status board on the right */
+.app{display:grid;gap:28px;grid-template-columns:1.35fr .65fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;align-items:start}
+.app.beta{border-color:var(--teal);box-shadow:0 0 40px rgba(20,184,166,.12)}
+@media(max-width:820px){.app{grid-template-columns:1fr;padding:22px}}
+.app-id{display:flex;align-items:center;gap:14px;margin-bottom:.9rem}
+.app-id svg{flex:0 0 56px;width:56px;height:56px;border-radius:13px;border:1px solid var(--line)}
+.app-id .glyph{flex:0 0 56px;width:56px;height:56px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center}
+.app-id .glyph svg{flex:none;width:30px;height:30px;border:0;border-radius:0}
+.app h3{margin:.15rem 0 0;font-size:1.5rem;letter-spacing:-.01em}
+.app p{margin:0;color:var(--muted);max-width:60ch}
+.app ul{margin:.9rem 0 0;padding-left:1.1rem;color:var(--muted);max-width:60ch}
+.app li{margin:.35rem 0}
+.app .cta{margin-top:1.4rem}
+.app .note{font-size:.85rem;margin-top:.8rem}
+.spec{border:1px solid var(--line);background:rgba(11,15,20,.55);border-radius:8px;padding:12px 16px;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.spec div{display:flex;justify-content:space-between;gap:1rem;padding:6px 0;border-bottom:1px dashed var(--line);letter-spacing:.04em;text-transform:uppercase}
+.spec div:last-child{border:0}
+.spec b{color:var(--teal);font-weight:600;text-align:right}
+.spec .amb{color:var(--amber)}
+.rule{border-left:3px solid var(--amber);padding:12px 16px;background:rgba(245,158,11,.06);border-radius:0 8px 8px 0;color:var(--text);margin-top:1.5rem;max-width:820px}
+.rule b{color:var(--amber)}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;position:relative;overflow:hidden}
+.card .num{font-family:var(--mono);font-size:.7rem;color:var(--amber);letter-spacing:.1em}
+.card h3{margin:.4rem 0 .4rem;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.9rem}
+
+.final{text-align:center;padding:96px 0}
+.final h2{font-size:clamp(1.8rem,4vw,3rem)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.85rem}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{color:var(--muted)}
+footer .legal{margin:1rem 0 0;max-width:86ch;font-size:.8rem;line-height:1.5}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.tag::before{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../" aria-label="MissionStack Academy home">
+        <img src="/logo.svg" alt=""><span class="wm"><b>MISSIONSTACK</b><small>ACADEMY</small></span>
+      </a>
+      <ul>
+        <li><a href="../#paths">Paths</a></li>
+        <li><a href="../#pricing">Operator Pro</a></li>
+        <li><a href="../snapshots/">Tech Snapshot</a></li>
+        <li><a href="./" aria-current="page">Apps</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#beta">Join a beta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+<div class="hero">
+  <div class="mono tag">Labs / App development</div>
+  <h1><span>New apps in testing.</span><span class="accent">Projects on the bench.</span></h1>
+  <p class="lead">MissionStack builds apps alongside the academy. This page lists what is open for beta testing and what is still in development. Beta seats are free and limited.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#beta">See the open beta</a>
+    <a class="btn btn-ghost" href="#bench">What's in development</a>
+  </div>
+  <aside class="hud" aria-label="App development status">
+    <div><span>MS / LABS</span><b>STATUS BOARD</b></div>
+    <div><span>Open for beta</span><b>01</b></div>
+    <div><span>In development</span><b class="amb">01</b></div>
+    <div><span>Beta seats</span><b>100</b></div>
+    <div><span>Cost to testers</span><b>FREE</b></div>
+  </aside>
+</div>
+
+<section id="beta">
+  <div class="sec-head reveal">
+    <div class="mono">01 / Open for beta</div>
+    <h2>Lie2Me. <span>Free for the first 100 testers.</span></h2>
+    <p class="sub">A party game for adults, built for Android.</p>
+  </div>
+
+  <article class="app beta reveal">
+    <div>
+      <div class="app-id">
+        <svg viewBox="0 0 1024 1024" aria-hidden="true">
+          <defs>
+            <radialGradient id="l2bg" cx="50%" cy="46%" r="70%"><stop offset="0" stop-color="#2a0812"/><stop offset=".55" stop-color="#12040a"/><stop offset="1" stop-color="#070406"/></radialGradient>
+            <linearGradient id="l2gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#f2c14e"/><stop offset=".7" stop-color="#c98a1c"/><stop offset="1" stop-color="#8a5a0c"/></linearGradient>
+            <clipPath id="l2eyes"><path d="M588 470C640 418 732 418 794 458C742 522 650 532 588 470Z"/><path d="M436 470C384 418 292 418 230 458C282 522 374 532 436 470Z"/></clipPath>
+          </defs>
+          <rect width="1024" height="1024" fill="url(#l2bg)"/>
+          <path d="M128 366C80 350 40 330 -10 300M896 366C944 350 984 330 1034 300" fill="none" stroke="#b01235" stroke-width="16" stroke-linecap="round"/>
+          <path d="M512 392C600 338 762 326 896 366C904 470 852 592 730 642C650 674 580 642 548 590C536 570 524 556 512 556C500 556 488 570 476 590C444 642 374 674 294 642C172 592 120 470 128 366C262 326 424 338 512 392ZM588 470C640 418 732 418 794 458C742 522 650 532 588 470ZM436 470C384 418 292 418 230 458C282 522 374 532 436 470Z" fill="url(#l2gold)" fill-rule="evenodd"/>
+          <g clip-path="url(#l2eyes)"><path d="M200 474H300L322 440L346 506L366 474H640L662 436L690 512L712 474H830" fill="none" stroke="#ff2d5f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <path d="M512 330L534 366L512 402L490 366Z" fill="#e0113f"/>
+        </svg>
+        <div>
+          <div class="mono">Beta · Android 10 and newer · Adults 18+</div>
+          <h3>Lie2Me</h3>
+        </div>
+      </div>
+      <p>Ask a question, record the answer, and see how that person's voice and pulse shift from their own normal. It is made for a table of friends who have all agreed to play.</p>
+      <ul>
+        <li>Reads pulse from a Bluetooth heart-rate strap or watch, the phone's camera, or a manual count.</li>
+        <li>Starts with a few easy baseline questions, then compares every later answer to them.</li>
+        <li>Everything stays on the phone. No account, no ads, no internet connection.</li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:missionstack1@gmail.com?subject=Lie2Me%20beta%20seat&amp;body=Google%20account%20on%20my%20Android%20phone%3A%20">Request a beta seat</a>
+      </div>
+      <p class="note">Send the Google account you use on your Android phone. Invites go out by email when testing opens on Google Play.</p>
+    </div>
+    <div class="spec" aria-label="Lie2Me status">
+      <div><span>Status</span><b>Sign-up open</b></div>
+      <div><span>Beta seats</span><b>100</b></div>
+      <div><span>Beta price</span><b>Free</b></div>
+      <div><span>After the beta</span><b class="amb">Paid app</b></div>
+      <div><span>Platform</span><b>Android 10+</b></div>
+      <div><span>Ads / accounts</span><b>None</b></div>
+    </div>
+  </article>
+
+  <div class="rule reveal"><b>Adults only, and not a lie detector.</b> Lie2Me is a party game for people 18 and older. It shows change from a person's own baseline and cannot tell you that anyone is lying. It is not a medical device, and it is separate from the academy's training.</div>
+</section>
+
+<section id="bench">
+  <div class="sec-head reveal">
+    <div class="mono">02 / In development</div>
+    <h2>Secure signing. <span>Straight from an Android phone.</span></h2>
+    <p class="sub">A free app for signing PDF documents that someone has prepared for your signature.</p>
+  </div>
+
+  <article class="app reveal">
+    <div>
+      <div class="app-id">
+        <div class="glyph" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3h11l6 6v20H8z"/><path d="M19 3v6h6"/>
+            <path d="M11 22c2-5 3.5-5 3.5-1.5S16 22 17.5 19.5s2 1.5 4.5 1" stroke="#f59e0b"/>
+            <path d="M11 25.5h11"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mono">In development · Android · Name to be announced</div>
+          <h3>Secure signature app</h3>
+        </div>
+      </div>
+      <p>A document arrives as a PDF that is ready for signature. You open it on your Android phone or tablet, sign on the screen, and send it back. No printer, no scanner, no trip to a desk.</p>
+      <ul>
+        <li>Made for PDFs that have already been prepared for signature.</li>
+        <li>Built around secure signing on the device you already carry.</li>
+        <li>Free to use. Ads pay for the app, so the people signing are never charged.</li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-ghost" href="mailto:missionstack1@gmail.com?subject=Secure%20signature%20app%3A%20tell%20me%20when%20it%20is%20ready">Tell me when it's ready</a>
+      </div>
+    </div>
+    <div class="spec" aria-label="Secure signature app status">
+      <div><span>Status</span><b class="amb">In development</b></div>
+      <div><span>Platform</span><b>Android</b></div>
+      <div><span>Price</span><b>Free</b></div>
+      <div><span>Paid for by</span><b>Ads</b></div>
+      <div><span>Release date</span><b class="amb">Not set</b></div>
+    </div>
+  </article>
+</section>
+
+<section id="testing">
+  <div class="sec-head reveal">
+    <div class="mono">03 / How beta testing works</div>
+    <h2>Three steps. <span>No cost.</span></h2>
+    <p class="sub">Testers get the app before anyone else and tell us what to fix.</p>
+  </div>
+  <div class="grid">
+    <article class="card reveal"><div class="num">STEP / 01</div><h3>Request a seat</h3><p>Email <a href="mailto:missionstack1@gmail.com">missionstack1@gmail.com</a> with the app's name and the Google account you use on your Android phone.</p></article>
+    <article class="card reveal"><div class="num">STEP / 02</div><h3>Get the invite</h3><p>When testing opens, a Google Play link arrives by email. Beta installs cost nothing.</p></article>
+    <article class="card reveal"><div class="num">STEP / 03</div><h3>Report what breaks</h3><p>Use the app the way you really would, then reply to the invite with anything that failed or confused you.</p></article>
+  </div>
+</section>
+
+<section class="final">
+  <div class="reveal">
+    <div class="mono tag" style="justify-content:center">On the bench</div>
+    <h2 style="margin:1rem 0">More projects land here<br><span>when they reach testing.</span></h2>
+    <div class="cta" style="justify-content:center">
+      <a class="btn btn-primary" href="../">Back to the academy</a>
+      <a class="btn btn-ghost" href="../snapshots/">Read the Tech Snapshot</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>© <span id="yr"></span> MissionStack Academy · <a href="mailto:missionstack1@gmail.com">missionstack1@gmail.com</a></div>
+      <div><a href="../">Academy</a> · <a href="../snapshots/">Tech Snapshot</a> · <a href="https://www.instagram.com/missionstack1/" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/channel/UCRGsB_mBaVpze6Tsem1wtDg" rel="noopener">YouTube</a> · <a href="https://github.com/Missionstack1">GitHub</a></div>
+    </div>
+    <p class="legal">All rights reserved. The apps on this page, with their names, code, designs and written material, are the property of MissionStack. Their proprietary features and design methods are confidential and are not licensed for copying or reuse.</p>
+  </div>
+</footer>
+
+<script>
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
