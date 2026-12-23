@@ -9,6 +9,7 @@ Live at **https://missionstack1.github.io/** — GitHub Pages, deployed from `ma
 ```
 index.html              promo site (hero, nine paths, youth/adult tracks, Operator Pro, Tech Snapshot, YouTube)
 404.html                custom not-found page
+apps/index.html         app development page (apps open for beta testing, projects in development)
 snapshots/index.html    Tech Snapshot archive (renders manifest.json)
 snapshots/manifest.json list of published issues — the single source of truth for the archive
 snapshots/_template.html template for a new issue
