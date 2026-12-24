@@ -47,10 +47,11 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;colo
 
 <main class="wrap">
   <h1>Lie<b>2</b>Me privacy policy</h1>
-  <p class="date">Effective 23 December 2026. This policy covers the Lie2Me app for Android, the Lie2Me beta and this page.</p>
+  <p class="date">Effective 24 December 2026. This policy covers the Lie2Me app for Android, the Lie2Me beta and this page.</p>
 
   <h2>The short version</h2>
-  <p>Lie2Me records and analyzes on your phone. The app does not send recordings, measurements or results to us or to anyone else. It has no accounts, no ads and no analytics, and it does not ask for internet access.</p>
+  <p>Lie2Me records and analyzes on your phone. The app has no internet access, so it cannot send recordings, measurements or results to us or to anyone else. It has no accounts, no ads and no analytics.</p>
+  <p>The app can send one thing only, and only when you turn it on: the pulse number in sensor mode (see Bluetooth below). Files you save go to the Downloads folder on your phone, where they are yours to keep, share or delete.</p>
 
   <h2>Who is responsible</h2>
   <p>Lie2Me is published by MissionStack. For any privacy question or request, write to <a href="mailto:missionstack1@gmail.com">missionstack1@gmail.com</a>.</p>
@@ -62,11 +63,15 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;colo
     <tbody>
       <tr><td>Microphone</td><td>To record each answer and measure pitch, loudness, pauses, pace and timing.</td><td>Stays on your phone.</td></tr>
       <tr><td>Camera</td><td>To record video of an answer if you choose video, and to read a pulse from a fingertip on the lens.</td><td>Stays on your phone.</td></tr>
-      <tr><td>Bluetooth</td><td>To read a heart rate from a sensor you connect yourself. The app asks only if you use this.</td><td>Stays on your phone.</td></tr>
+      <tr><td>Bluetooth</td><td>To read a heart rate from a sensor you connect yourself. If you turn on "Use this phone as the sensor for another device", the app also sends the pulse number over Bluetooth to the device you connect. The app asks only if you use one of these.</td><td>Stays on your phone, except the pulse number in sensor mode, which goes to the device you connect.</td></tr>
+      <tr><td>Location, on Android 10 and 11 only</td><td>Those Android versions require the location permission before any app may search for Bluetooth devices. The app asks only when you search for a sensor.</td><td>The app does not read or store your location.</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Voice recordings, video, pulse readings, the questions you write, results and the track record are stored only in the app's storage on your phone and in files you choose to save.</p>
+  <p>The names you give people, the questions you write, saved question lists, your settings and the track record (the answers you marked true or false, with their level) are stored only in the app's storage on your phone. Voice recordings, video, pulse readings and results are held only while a session is open, and are kept only in files you choose to save.</p>
+
+  <h2>Backup and new phones</h2>
+  <p>The app's stored data is left out of Google cloud backup and out of the copy Android makes when you set up a new phone from an old one. Files you saved to Downloads are ordinary files and follow your phone's own backup settings.</p>
 
   <h2>What we do not collect</h2>
   <ul>
@@ -89,8 +94,10 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;colo
 
   <h2>Keeping and deleting data</h2>
   <ul>
-    <li>Delete a recording or a session inside the app, use "Delete everything" in the app, or remove everything by uninstalling the app.</li>
-    <li>Files you saved outside the app stay where you saved them until you delete them.</li>
+    <li>A recording you do not save is discarded when you close the session or the app.</li>
+    <li>In the app you can remove a person together with their marked answers, delete a saved question list, clear the track record, or use "Delete everything". "Delete everything" also removes the files the app saved to Downloads/Lie2Me.</li>
+    <li>"Export my data" saves a copy of the names, question lists and marked answers as a file on your phone. It is not sent anywhere.</li>
+    <li>Uninstalling removes the app's stored data. Files in Downloads stay where they are until you delete them.</li>
     <li>To remove your email address from the beta, write to the address above. We remove it within 30 days.</li>
   </ul>
 
